@@ -85,6 +85,17 @@
     animation.addEventListener("DOMLoaded", () => {
       animation.isReady = true;
 
+      // data-lottie-overflow: no recortar al borde de la composición
+      // (para sombras que se salen del lienzo).
+      if (element.hasAttribute("data-lottie-overflow")) {
+        const svg = element.querySelector("svg");
+        if (svg) {
+          svg.style.overflow = "visible";
+          const root = svg.querySelector(":scope > g[clip-path]");
+          if (root) root.removeAttribute("clip-path");
+        }
+      }
+
       if (prefersReducedMotion) {
         animation.goToAndStop(animation.totalFrames - 1, true);
       } else if (animation.playWhenReady) {

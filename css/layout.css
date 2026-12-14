@@ -310,9 +310,14 @@
 .hero-heading {
   margin: 0;
   color: var(--color-dark);
-  font-size: clamp(2.4rem, 6vw, 5.25rem);
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  font-size: clamp(3rem, 8.5vw, 7.25rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+/* El subrayado de «digital» se dibuja cuando termina la intro */
+body.intro-done .hero-heading .mark {
+  background-size: 100% 0.3em;
 }
 
 .hero-video-div {

@@ -66,7 +66,7 @@
     <section class="site-main" id="inicio">
         <section class="hero-section" aria-labelledby="hero-title">
             <div class="hero-container">
-                <h1 class="hero-heading" id="hero-title">El equipo detrás de tu web y tu software</h1>
+                <h1 class="hero-heading" id="hero-title">Tu equipo <span class="mark">digital</span></h1>
             </div>
 
             <div class="hero-video-div">
@@ -111,7 +111,7 @@
                 <div class="intro-grid">
                     <div class="visual-column">
                         <div class="lottie-visual lottie-visual-large"
-                            data-lottie="assets/lottie/about.json" aria-hidden="true"></div>
+                            data-lottie="assets/lottie/about.json" data-lottie-overflow aria-hidden="true"></div>
                     </div>
                     <div class="content-column reveal">
                         <h2 class="intro-heading" id="intro-title">Tu negocio merece más que una web bonita</h2>
@@ -143,31 +143,40 @@
                 </div>
                 <div class="services-grid stagger">
                     <article class="card service-card reveal">
-                        <span class="service-index" aria-hidden="true">01</span>
-                        <div class="lottie-icon" data-lottie="assets/lottie/service-web.json"
-                            aria-hidden="true"></div>
-                        <h3 class="card-heading">Páginas web y tiendas online</h3>
-                        <p class="card-text">Tu negocio abierto las 24 horas: una web profesional que se encuentra en
-                            Google y convierte visitas en clientes.</p>
-                        <a href="paginas-web.html" class="card-link">Ver más <span aria-hidden="true">→</span></a>
+                        <div class="service-visual service-visual-web">
+                            <div class="service-lottie" data-lottie="assets/lottie/card-web.json" aria-hidden="true"></div>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="card-heading">Páginas web y tiendas online</h3>
+                            <p class="card-text">Tu negocio abierto las 24 horas: una web profesional que se encuentra en
+                                Google y convierte visitas en clientes.</p>
+                            <ul class="service-tags" aria-label="Incluye"><li>Landing pages</li><li>Webs corporativas</li><li>Tiendas online</li></ul>
+                            <a href="paginas-web.html" class="service-link">Ver páginas web<span class="service-link-icon" aria-hidden="true">→</span></a>
+                        </div>
                     </article>
                     <article class="card service-card reveal">
-                        <span class="service-index" aria-hidden="true">02</span>
-                        <div class="lottie-icon" data-lottie="assets/lottie/service-software.json"
-                            aria-hidden="true"></div>
-                        <h3 class="card-heading">Software a medida</h3>
-                        <p class="card-text">Sistemas de gestión, paneles y herramientas internas hechas para tu forma
-                            de trabajar, no al revés.</p>
-                        <a href="software-a-medida.html" class="card-link">Ver más <span aria-hidden="true">→</span></a>
+                        <div class="service-visual service-visual-software">
+                            <div class="service-lottie" data-lottie="assets/lottie/card-software.json" aria-hidden="true"></div>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="card-heading">Software a medida</h3>
+                            <p class="card-text">Sistemas de gestión, paneles y herramientas internas hechas para tu forma
+                                de trabajar, no al revés.</p>
+                            <ul class="service-tags" aria-label="Incluye"><li>Paneles de control</li><li>Automatizaciones</li><li>Portales de clientes</li></ul>
+                            <a href="software-a-medida.html" class="service-link">Ver software a medida<span class="service-link-icon" aria-hidden="true">→</span></a>
+                        </div>
                     </article>
                     <article class="card service-card reveal">
-                        <span class="service-index" aria-hidden="true">03</span>
-                        <div class="lottie-icon" data-lottie="assets/lottie/service-design.json"
-                            aria-hidden="true"></div>
-                        <h3 class="card-heading">Diseño UI/UX</h3>
-                        <p class="card-text">Pantallas atractivas y fáciles de usar que guían a tus clientes hasta la
-                            compra o el contacto.</p>
-                        <a href="diseno-ux-ui.html" class="card-link">Ver más <span aria-hidden="true">→</span></a>
+                        <div class="service-visual service-visual-design">
+                            <div class="service-lottie" data-lottie="assets/lottie/card-design.json" aria-hidden="true"></div>
+                        </div>
+                        <div class="service-body">
+                            <h3 class="card-heading">Diseño UI/UX</h3>
+                            <p class="card-text">Pantallas atractivas y fáciles de usar que guían a tus clientes hasta la
+                                compra o el contacto.</p>
+                            <ul class="service-tags" aria-label="Incluye"><li>Webs y apps</li><li>Prototipos</li><li>Pruebas con usuarios</li></ul>
+                            <a href="diseno-ux-ui.html" class="service-link">Ver diseño UI/UX<span class="service-link-icon" aria-hidden="true">→</span></a>
+                        </div>
                     </article>
                 </div>
             </div>
@@ -178,28 +187,27 @@
                 <div class="feature-grid">
                     <div class="feature-content reveal">
                         <h2 class="section-heading" id="web-title">Páginas web que <span class="mark">trabajan por ti</span></h2>
-                        <p class="section-text">Tu web es tu mejor vendedor: está disponible día y noche, presenta tu
-                            negocio como se merece y convierte visitas en llamadas, mensajes y ventas.</p>
+                        <p class="section-text">Tu mejor vendedor, abierto día y noche.</p>
                         <ol class="feature-list">
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">01</span>
-                                <h3 class="feature-title">Perfecta en cualquier pantalla</h3>
-                                <p class="feature-desc">Se ve y funciona impecable en móvil, tablet y ordenador, y carga en segundos.</p>
+                                <h3 class="feature-title">Perfecta en el móvil</h3>
+                                <p class="feature-desc">Y carga en segundos.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">02</span>
-                                <h3 class="feature-title">Lista para aparecer en Google</h3>
-                                <p class="feature-desc">La preparamos para que te encuentren quienes ya buscan lo que ofreces.</p>
+                                <h3 class="feature-title">Visible en Google</h3>
+                                <p class="feature-desc">Te encuentra quien ya te busca.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">03</span>
-                                <h3 class="feature-title">Clientes directos a tu WhatsApp</h3>
-                                <p class="feature-desc">Botones y formularios que convierten cada visita en una conversación.</p>
+                                <h3 class="feature-title">Directo a tu WhatsApp</h3>
+                                <p class="feature-desc">Cada visita, una conversación.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">04</span>
-                                <h3 class="feature-title">Fácil de actualizar</h3>
-                                <p class="feature-desc">Cambia textos, fotos y precios tú mismo, sin depender de nadie.</p>
+                                <h3 class="feature-title">Tú la actualizas</h3>
+                                <p class="feature-desc">Sin depender de nadie.</p>
                             </li>
                         </ol>
                         <div class="feature-actions">
@@ -227,29 +235,27 @@
                     </div>
                     <div class="feature-content reveal">
                         <h2 class="section-heading section-heading-dark" id="tienda-title">Tiendas online que venden <span class="mark">24/7</span></h2>
-                        <p class="section-text section-text-dark">Vende tus productos o servicios en internet sin
-                            complicaciones. Tus clientes compran y pagan en minutos, y tú gestionas todo desde un solo
-                            lugar.</p>
+                        <p class="section-text section-text-dark">Tus clientes compran en minutos y tú lo gestionas todo desde un panel.</p>
                         <ol class="feature-list">
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">01</span>
-                                <h3 class="feature-title">Pagos en línea seguros</h3>
-                                <p class="feature-desc">Tus clientes pagan con tarjeta o transferencia en un proceso rápido y protegido.</p>
+                                <h3 class="feature-title">Pagos seguros</h3>
+                                <p class="feature-desc">Tarjeta o transferencia.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">02</span>
-                                <h3 class="feature-title">Catálogo fácil de administrar</h3>
-                                <p class="feature-desc">Sube productos, cambia precios y lanza ofertas en pocos clics.</p>
+                                <h3 class="feature-title">Catálogo sin esfuerzo</h3>
+                                <p class="feature-desc">Productos y ofertas en segundos.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">03</span>
-                                <h3 class="feature-title">Todo en un solo panel</h3>
-                                <p class="feature-desc">Pedidos, stock y clientes organizados y siempre al día.</p>
+                                <h3 class="feature-title">Pedidos y stock al día</h3>
+                                <p class="feature-desc">Todo en un solo lugar.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">04</span>
-                                <h3 class="feature-title">Envíos y facturación conectados</h3>
-                                <p class="feature-desc">Menos trabajo manual: cada venta se gestiona casi sola.</p>
+                                <h3 class="feature-title">Envíos automáticos</h3>
+                                <p class="feature-desc">Cada venta se gestiona sola.</p>
                             </li>
                         </ol>
                         <div class="feature-actions">
@@ -269,29 +275,27 @@
                 <div class="feature-grid">
                     <div class="feature-content reveal">
                         <h2 class="section-heading" id="software-title">Software a medida <span class="mark">para tu empresa</span></h2>
-                        <p class="section-text">Deja atrás las hojas de cálculo y las tareas manuales. Creamos sistemas
-                            de gestión, portales de clientes y herramientas internas que automatizan tu operación y te
-                            dan el control de tu negocio en tiempo real.</p>
+                        <p class="section-text">Adiós a las hojas de cálculo y a las tareas manuales.</p>
                         <ol class="feature-list">
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">01</span>
-                                <h3 class="feature-title">Tus cifras en tiempo real</h3>
-                                <p class="feature-desc">Paneles claros para decidir con datos, no con corazonadas.</p>
+                                <h3 class="feature-title">Cifras en tiempo real</h3>
+                                <p class="feature-desc">Decide con datos, no a ojo.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">02</span>
-                                <h3 class="feature-title">Accesos para cada equipo</h3>
-                                <p class="feature-desc">Cada persona ve y hace solo lo que le corresponde.</p>
+                                <h3 class="feature-title">Accesos por equipo</h3>
+                                <p class="feature-desc">Cada persona ve lo suyo.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">03</span>
-                                <h3 class="feature-title">Tareas repetitivas, automatizadas</h3>
-                                <p class="feature-desc">Lo que hoy te quita horas, mañana se hace solo.</p>
+                                <h3 class="feature-title">Tareas automáticas</h3>
+                                <p class="feature-desc">Ahorra horas cada semana.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">04</span>
-                                <h3 class="feature-title">Conectado a lo que ya usas</h3>
-                                <p class="feature-desc">Se integra con tus herramientas actuales: facturación, CRM o pagos.</p>
+                                <h3 class="feature-title">Conectado a todo</h3>
+                                <p class="feature-desc">Facturación, CRM y pagos.</p>
                             </li>
                         </ol>
                         <div class="feature-actions">
@@ -319,29 +323,27 @@
                     </div>
                     <div class="feature-content reveal">
                         <h2 class="section-heading section-heading-dark" id="ux-title">Diseñado para que tus clientes <span class="mark">compren</span></h2>
-                        <p class="section-text section-text-dark">Una web confusa pierde ventas. Estudiamos cómo
-                            navegan tus clientes y eliminamos cada obstáculo, para que encuentren lo que buscan y den el
-                            siguiente paso sin pensarlo dos veces.</p>
+                        <p class="section-text section-text-dark">Quitamos cada obstáculo entre tu cliente y la compra.</p>
                         <ol class="feature-list">
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">01</span>
-                                <h3 class="feature-title">Conocemos a tus clientes</h3>
-                                <p class="feature-desc">Entendemos qué buscan y qué les frena antes de diseñar nada.</p>
+                                <h3 class="feature-title">Pensado para tu cliente</h3>
+                                <p class="feature-desc">Sabemos qué busca y qué le frena.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">02</span>
-                                <h3 class="feature-title">Todo fácil de encontrar</h3>
-                                <p class="feature-desc">Contenido ordenado para que nadie se pierda por el camino.</p>
+                                <h3 class="feature-title">Todo a la vista</h3>
+                                <p class="feature-desc">Nadie se pierde por el camino.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">03</span>
-                                <h3 class="feature-title">Caminos claros hacia la compra</h3>
-                                <p class="feature-desc">Cada pantalla lleva al siguiente paso, sin distracciones.</p>
+                                <h3 class="feature-title">Un camino claro</h3>
+                                <p class="feature-desc">Cada pantalla lleva a comprar.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">04</span>
-                                <h3 class="feature-title">Probado con personas reales</h3>
-                                <p class="feature-desc">Validamos el diseño con usuarios antes de darlo por bueno.</p>
+                                <h3 class="feature-title">Probado con personas</h3>
+                                <p class="feature-desc">Validado antes de lanzarlo.</p>
                             </li>
                         </ol>
                         <div class="feature-actions">
@@ -361,28 +363,27 @@
                 <div class="feature-grid">
                     <div class="feature-content reveal">
                         <h2 class="section-heading" id="ui-title">Una imagen que inspira <span class="mark">confianza</span></h2>
-                        <p class="section-text">La primera impresión cuenta. Diseñamos pantallas modernas y coherentes
-                            con tu marca, que hacen que tu negocio se vea tan profesional como realmente es.</p>
+                        <p class="section-text">Que tu negocio se vea tan profesional como es.</p>
                         <ol class="feature-list">
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">01</span>
                                 <h3 class="feature-title">Fiel a tu marca</h3>
-                                <p class="feature-desc">Colores, tipografía y tono que tus clientes reconocen al instante.</p>
+                                <p class="feature-desc">Colores y tono reconocibles.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">02</span>
-                                <h3 class="feature-title">Lo ves antes de programarlo</h3>
-                                <p class="feature-desc">Prototipos navegables para opinar y ajustar desde el principio.</p>
+                                <h3 class="feature-title">Lo ves antes</h3>
+                                <p class="feature-desc">Prototipos desde el primer día.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">03</span>
-                                <h3 class="feature-title">Coherente en cada pantalla</h3>
-                                <p class="feature-desc">La misma calidad en tu web, en el móvil y en tu software.</p>
+                                <h3 class="feature-title">Coherente en todo</h3>
+                                <p class="feature-desc">Web, móvil y software.</p>
                             </li>
                             <li class="feature-item">
                                 <span class="feature-num" aria-hidden="true">04</span>
-                                <h3 class="feature-title">Preparada para crecer</h3>
-                                <p class="feature-desc">Una guía de estilo que mantiene tu imagen impecable con cada novedad.</p>
+                                <h3 class="feature-title">Lista para crecer</h3>
+                                <p class="feature-desc">Una guía de estilo para cada novedad.</p>
                             </li>
                         </ol>
                         <div class="feature-actions">

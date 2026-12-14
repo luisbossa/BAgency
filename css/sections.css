@@ -250,17 +250,7 @@
 .service-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 3rem 2.75rem;
-}
-
-/* Alinea los "Ver más" al pie aunque los títulos ocupen distinto número de líneas */
-.service-card .card-text {
-  margin-bottom: 2rem;
-}
-
-.service-card .card-link {
-  margin-top: auto;
+  padding: 0.75rem;
 }
 
 body.is-loaded .service-card.reveal {
@@ -278,13 +268,135 @@ body.is-loaded .service-card.reveal {
   transition-delay: 0s;
 }
 
-.service-index {
+/* Panel con la animación de cada servicio */
+.service-visual {
+  position: relative;
+  aspect-ratio: 300 / 170;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 0.6rem);
+  isolation: isolate;
+}
+
+.service-visual::before {
+  content: "";
   position: absolute;
-  top: 1.75rem;
-  right: 2rem;
-  color: rgba(var(--color-dark-rgb), 0.28);
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(var(--color-dark-rgb), 0.09) 1px, transparent 1.4px);
+  background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+}
+
+.service-visual-web {
+  background: linear-gradient(160deg, var(--color-primary-soft), #f6f9ff);
+}
+
+.service-visual-software {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(var(--color-primary-rgb), 0.35), transparent 55%),
+    radial-gradient(circle at 10% 95%, rgba(var(--color-accent-rgb), 0.18), transparent 50%),
+    var(--color-dark);
+}
+
+.service-visual-software::before {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1.4px);
+}
+
+.service-visual-design {
+  background: linear-gradient(160deg, #dcf8ee, #f3fdf9);
+}
+
+.service-lottie {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.service-lottie svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.service-card:hover .service-lottie {
+  transform: scale(1.035);
+}
+
+.service-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.75rem 1.25rem 1rem;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.4rem 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.service-tags li {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Toda la tarjeta es clicable a través de este enlace */
+.service-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.service-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+.service-link-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.service-card:hover .service-link-icon {
+  background: var(--color-primary);
+  color: var(--color-white);
+  transform: translateX(4px);
+}
+
+.service-card:has(.service-link:focus-visible) {
+  outline: 3px solid var(--color-steel);
+  outline-offset: 4px;
 }
 
 .card-link {
@@ -329,6 +441,13 @@ body.is-loaded .service-card.reveal {
   margin-bottom: 2.25rem;
   color: var(--color-light-text);
   line-height: 1.65;
+}
+
+/* Frase corta bajo el título de cada servicio */
+.feature-content .section-text {
+  margin-top: -0.25rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
 }
 
 .section-text-dark {
@@ -410,9 +529,9 @@ html:not(.js) .mark,
 }
 
 .feature-title {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.3rem;
   color: var(--color-dark);
-  font-size: 1.08rem;
+  font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -751,9 +870,6 @@ body.is-loaded .result-card.reveal {
     gap: 1.5rem;
   }
 
-  .service-card {
-    padding: 2.5rem 2rem;
-  }
 
   .process-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -805,7 +921,7 @@ body.is-loaded .result-card.reveal {
   }
 
   .service-card {
-    align-items: center;
+    text-align: left;
   }
 
   .intro-points {

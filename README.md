@@ -115,7 +115,7 @@ Los `<select>` se muestran como desplegables propios (`js/select.js`). Se maneja
 | Hero                 | `#inicio`       | Vídeo que pasa de pantalla completa a su marco |
 | Cinta de servicios   | —               | Desplazamiento infinito en CSS                 |
 | Sobre Bstudio        | —               | Lottie `about.json`                            |
-| Servicios (3)        | `#servicios`    | Lottie `service-*.json`                        |
+| Servicios (3)        | `#servicios`    | Lottie `card-*.json` (escena de cada servicio) |
 | Detalle de servicios | ver abajo       | Lottie `feature-*.json`                        |
 | Cómo trabajamos      | `#proceso`      | Aparición escalonada                           |
 | Ventajas             | `#ventajas`     | Contadores animados                            |
@@ -138,9 +138,11 @@ Anclas del detalle de servicios: `#web-title` (páginas web), `#tienda-title` (t
 
    Para el tamaño de icono pequeño, usa la clase `lottie-icon`.
 
-> `about.json` (sección de introducción) está editada: se quitaron los auriculares y la pantalla inclinada muestra la tienda online de un negocio ficticio ("nativa"). Esa imagen va incrustada en el JSON como WebP. Su fuente es `_archivo/lottie/about-mockup.html` (600 × 1096 px), que se renderiza y se deforma a la perspectiva de la página. El arco y la forma azul que flotaban al lado se cambiaron por dos tarjetas: «¡Nuevo pedido!» y «Velocidad 98». Son capas de imagen (WebP) que conservan las animaciones de entrada originales, y su fuente es `_archivo/lottie/about-tarjetas.html` (se capturan a 2× con fondo transparente). El original está en `_archivo/lottie/about.original.json`.
+> `about.json` (sección de introducción) está editada: se quitaron los auriculares y la pantalla inclinada muestra la tienda online de un negocio ficticio ("nativa"). Esa imagen va incrustada en el JSON como WebP. Su fuente es `_archivo/lottie/about-mockup.html` (600 × 1096 px), que se renderiza y se deforma a la perspectiva de la página. El arco y la forma azul que flotaban al lado se cambiaron por dos tarjetas: «Tu proyecto» (etapas y avance) y «Resultados del mes» (+42 % clientes, −12 h de trabajo), que resumen el texto de la sección. Son capas de imagen (WebP) que conservan las animaciones de entrada originales, y su fuente es `_archivo/lottie/about-tarjetas.html` (se capturan a 2× con fondo transparente). El original está en `_archivo/lottie/about.original.json`.
 >
-> Las 5 animaciones `feature-*` están editadas: el logo de la barra del navegador simulado es el de Bstudio (símbolo «b» y texto vectorizado con la fuente Sora). En `feature-support` se añadió como capa nueva con fundido de entrada. Además, la capa raíz (null) está escalada al 90 % desde el centro, para que el panel y su sombra no queden cortados por el borde del lienzo. Si se vuelven a exportar desde el archivo original, habrá que repetir estos cambios.
+> Las 5 animaciones `feature-*` se generan por código con `_archivo/lottie/generador/scenes.py`, que usa las fuentes y colores del sitio. Cada una muestra un ejemplo de su servicio: la web de un café, una tienda, un panel de gestión, una herramienta de diseño y un kit de marca. Las piezas aparecen una a una. Para cambiar textos, colores o tiempos, edita `scenes.py` y ejecútalo (`pip install fonttools brotli`). Las versiones anteriores están en `_archivo/lottie/servicios-anteriores/`. `feature-web-light` y `feature-software-light` son las versiones claras que usan `paginas-web.html` y `software-a-medida.html`, porque su fondo es claro.
+>
+> Las escenas de las tarjetas de servicios de la portada (`card-web`, `card-software`, `card-design`) salen de `_archivo/lottie/generador/service_cards.py`. Los `service-*.json` siguen usándose como iconos en `servicios.html`.
 
 No hace falta tocar el JavaScript: `main.js` detecta todos los `[data-lottie]`. Cada uno se descarga cuando está a menos de 400 px de la pantalla y se reproduce una vez al ser visible al 30 %.
 
