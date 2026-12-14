@@ -92,6 +92,48 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ---------- Barra de scroll ---------- */
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Chrome, Edge, Safari y Opera */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--color-cream);
+  border-radius: 999px;
+  background: var(--color-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-warm-deep);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--color-warm);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-cream);
+}
+
+/* Firefox (solo si no hay soporte de ::-webkit-scrollbar, para no anularlo) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-dark) var(--color-cream);
+    scrollbar-width: thin;
+  }
+}
+
 ::selection {
   background: var(--color-warm);
   color: var(--color-ink);

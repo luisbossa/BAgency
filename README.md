@@ -53,7 +53,7 @@ agencia/
 │   ├── icons/                 Iconos SVG de la interfaz
 │   │   ├── process/           Iconos de la sección "Cómo trabajamos"
 │   │   └── social/            Instagram, Facebook, LinkedIn
-│   ├── images/                Imagen del bloque de contacto y logo de cliente
+│   ├── images/                Imagen del bloque de contacto
 │   ├── lottie/                Animaciones Lottie (.json)
 │   └── video/                 Vídeo del hero y su imagen de portada
 │
