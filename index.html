@@ -5,13 +5,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
-        content="Bstudio es una agencia de desarrollo web: páginas web, desarrollos a medida, software y diseño gráfico para marcas que quieren verse mejor y vender con más claridad." />
-    <meta name="theme-color" content="#121c22" />
-    <title>Bstudio Agencia</title>
+        content="Bstudio es un estudio de desarrollo web frontend, backend y full stack, y de diseño UI/UX. Diseñamos y construimos sitios y aplicaciones web rápidas, usables y fáciles de mantener." />
+    <meta name="theme-color" content="#0d0b1f" />
+    <title>Bstudio | Desarrollo web y diseño UI/UX</title>
 
     <link rel="icon" href="favicon.ico" type="image/x-icon" />
 
-    <link rel="preload" href="assets/fonts/space-grotesk-700.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="assets/fonts/sora-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/sections.css" />
@@ -47,22 +48,28 @@
             </button>
 
             <nav class="navbar-menu" id="navbar-menu" aria-label="Navegación principal">
-                <a href="#inicio" class="navbar-link active"><span>Inicio</span></a>
-                <a href="#servicios" class="navbar-link"><span>Servicios</span></a>
-                <a href="#proceso" class="navbar-link"><span>Proceso</span></a>
-                <a href="#resultados" class="navbar-link"><span>Resultados</span></a>
+                <div class="navbar-links">
+                    <span class="navbar-indicator" aria-hidden="true"></span>
+                    <a href="#inicio" class="navbar-link active"><span>Inicio</span></a>
+                    <a href="#servicios" class="navbar-link"><span>Servicios</span></a>
+                    <a href="#proceso" class="navbar-link"><span>Proceso</span></a>
+                    <a href="#ventajas" class="navbar-link"><span>Ventajas</span></a>
+                </div>
                 <a href="#contacto" class="navbar-cta">
                     <span>Hablemos</span>
-                    <img src="assets/icons/arrow-up-right.svg" alt="" class="navbar-cta-icon" />
+                    <span class="navbar-cta-icon" aria-hidden="true"><img src="assets/icons/arrow-up-right.svg"
+                            alt="" /></span>
                 </a>
             </nav>
+
+            <span class="navbar-progress" aria-hidden="true"></span>
         </div>
     </header>
 
     <section class="site-main" id="inicio">
         <section class="hero-section" aria-labelledby="hero-title">
             <div class="hero-container">
-                <h1 class="hero-heading" id="hero-title">La imagen que tu negocio necesita</h1>
+                <h1 class="hero-heading" id="hero-title">Diseño UI/UX y desarrollo web</h1>
             </div>
 
             <div class="hero-video-div">
@@ -79,24 +86,24 @@
     <div class="marquee" aria-label="Lo que hacemos">
         <div class="marquee-track">
             <ul class="marquee-list">
-                <li>Páginas web</li>
-                <li>Landing pages</li>
-                <li>E-commerce</li>
-                <li>Software a medida</li>
-                <li>Paneles administrativos</li>
-                <li>Identidad visual</li>
-                <li>SEO técnico</li>
-                <li>Soporte continuo</li>
+                <li>Desarrollo frontend</li>
+                <li>Desarrollo backend</li>
+                <li>Full stack</li>
+                <li>Diseño UI</li>
+                <li>Experiencia UX</li>
+                <li>APIs</li>
+                <li>Aplicaciones web</li>
+                <li>Prototipos interactivos</li>
             </ul>
             <ul class="marquee-list" aria-hidden="true">
-                <li>Páginas web</li>
-                <li>Landing pages</li>
-                <li>E-commerce</li>
-                <li>Software a medida</li>
-                <li>Paneles administrativos</li>
-                <li>Identidad visual</li>
-                <li>SEO técnico</li>
-                <li>Soporte continuo</li>
+                <li>Desarrollo frontend</li>
+                <li>Desarrollo backend</li>
+                <li>Full stack</li>
+                <li>Diseño UI</li>
+                <li>Experiencia UX</li>
+                <li>APIs</li>
+                <li>Aplicaciones web</li>
+                <li>Prototipos interactivos</li>
             </ul>
         </div>
     </div>
@@ -110,14 +117,14 @@
                             data-lottie="assets/lottie/about.json" aria-hidden="true"></div>
                     </div>
                     <div class="content-column reveal">
-                        <h2 class="intro-heading" id="intro-title">Creamos la presencia digital que tu negocio necesita
-                        </h2>
-                        <p class="intro-text">En Bstudio diseñamos páginas web, desarrollamos software a medida y
-                            construimos piezas gráficas que hacen que tu marca se vea clara, moderna y confiable.</p>
+                        <h2 class="intro-heading" id="intro-title">Diseñamos la experiencia y escribimos el código</h2>
+                        <p class="intro-text">Bstudio es un estudio especializado en desarrollo web y diseño de
+                            producto. Investigamos cómo usan tu web las personas, diseñamos la interfaz y la
+                            desarrollamos de punta a punta: frontend, backend o full stack.</p>
                         <ul class="intro-points">
-                            <li>Un solo equipo para estrategia, diseño y código</li>
-                            <li>Comunicación directa y entregas por etapas</li>
-                            <li>Proyectos pensados para crecer contigo</li>
+                            <li>Diseñadores y desarrolladores en el mismo equipo</li>
+                            <li>Frontend, backend o full stack según tu proyecto</li>
+                            <li>Entregas por etapas y comunicación directa</li>
                         </ul>
                         <a href="#contacto" class="primary-link">
                             <span>Agendar reunión</span>
@@ -132,73 +139,68 @@
         <section class="services-section" id="servicios" aria-labelledby="services-title">
             <div class="main-container">
                 <div class="section-header reveal">
-                    <h2 class="section-title" id="services-title">Todo lo que tu marca necesita para crecer en digital
-                    </h2>
+                    <h2 class="section-title" id="services-title">Del diseño al código, en un solo equipo</h2>
                 </div>
                 <div class="services-grid stagger">
                     <article class="card service-card reveal">
                         <span class="service-index" aria-hidden="true">01</span>
                         <div class="lottie-icon" data-lottie="assets/lottie/service-web.json"
                             aria-hidden="true"></div>
-                        <h3 class="card-heading">Páginas web que convierten</h3>
-                        <p class="card-text">Diseñamos sitios responsivos, rápidos y fáciles de navegar para que cada
-                            visita entienda tu oferta sin fricción.</p>
-                        <a href="#web-title" class="card-link">Saber más <span aria-hidden="true">→</span></a>
+                        <h3 class="card-heading">Desarrollo frontend</h3>
+                        <p class="card-text">Interfaces rápidas, accesibles y responsive que se ven y funcionan bien en
+                            cualquier pantalla.</p>
+                        <a href="#frontend-title" class="card-link">Saber más <span aria-hidden="true">→</span></a>
                     </article>
                     <article class="card service-card reveal">
                         <span class="service-index" aria-hidden="true">02</span>
                         <div class="lottie-icon" data-lottie="assets/lottie/service-software.json"
                             aria-hidden="true"></div>
-                        <h3 class="card-heading">Software a medida</h3>
-                        <p class="card-text">Creamos herramientas internas, paneles y sistemas que ordenan procesos y le
-                            ahorran tiempo a tu equipo.</p>
-                        <a href="#software-title" class="card-link">Saber más <span aria-hidden="true">→</span></a>
+                        <h3 class="card-heading">Backend y full stack</h3>
+                        <p class="card-text">APIs, bases de datos y lógica de negocio para que tu aplicación web
+                            funcione de forma segura y escalable.</p>
+                        <a href="#backend-title" class="card-link">Saber más <span aria-hidden="true">→</span></a>
                     </article>
                     <article class="card service-card reveal">
                         <span class="service-index" aria-hidden="true">03</span>
                         <div class="lottie-icon" data-lottie="assets/lottie/service-design.json"
                             aria-hidden="true"></div>
-                        <h3 class="card-heading">Diseño gráfico con intención</h3>
-                        <p class="card-text">Desarrollamos identidad visual, piezas digitales y recursos de marca
-                            coherentes con la personalidad de tu negocio.</p>
-                        <a href="#brand-title" class="card-link">Saber más <span aria-hidden="true">→</span></a>
+                        <h3 class="card-heading">Diseño UI/UX</h3>
+                        <p class="card-text">Investigación, flujos y prototipos para que tu producto sea claro, fácil de
+                            usar y coherente en cada pantalla.</p>
+                        <a href="#ux-title" class="card-link">Saber más <span aria-hidden="true">→</span></a>
                     </article>
                 </div>
             </div>
         </section>
 
-        <section class="feature-section feature-section-dark" aria-labelledby="web-title">
+        <section class="feature-section feature-section-dark" aria-labelledby="frontend-title">
             <div class="main-container">
                 <div class="feature-grid">
                     <div class="feature-content reveal">
-                        <h2 class="section-heading" id="web-title">Sitios web y páginas de aterrizaje</h2>
-                        <p class="section-text">Bstudio convierte tus ideas en experiencias web pulidas: estructura
-                            clara, diseño consistente, velocidad y una ruta natural hacia el contacto o la compra.</p>
+                        <h2 class="section-heading" id="frontend-title">Desarrollo frontend</h2>
+                        <p class="section-text">Convertimos el diseño en interfaces reales: maquetación precisa,
+                            componentes reutilizables y una experiencia fluida en móvil, tablet y escritorio.</p>
                         <div class="feature-list">
                             <div class="feature-item">
-                                <img src="assets/icons/search.svg" loading="lazy" alt=""
-                                    class="feature-icon" />
-                                <p>Arquitectura de contenido</p>
+                                <img src="assets/icons/grid.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Maquetación responsive</p>
                             </div>
                             <div class="feature-item">
-                                <img src="assets/icons/bolt.svg" loading="lazy" alt=""
+                                <img src="assets/icons/components.svg" loading="lazy" alt=""
                                     class="feature-icon" />
-                                <p>Diseño responsive</p>
+                                <p>Componentes reutilizables</p>
                             </div>
                             <div class="feature-item">
-                                <img src="assets/icons/circle.svg" loading="lazy" alt=""
-                                    class="feature-icon" />
-                                <p>Optimización de velocidad</p>
+                                <img src="assets/icons/bolt.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Rendimiento y carga rápida</p>
                             </div>
                             <div class="feature-item">
-                                <img src="assets/icons/form.svg" loading="lazy" alt=""
-                                    class="feature-icon" />
-                                <p>Formularios y automatizaciones</p>
+                                <img src="assets/icons/circle.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Accesibilidad web</p>
                             </div>
                             <div class="feature-item">
-                                <img src="assets/icons/grid.svg" loading="lazy" alt=""
-                                    class="feature-icon" />
-                                <p>SEO técnico inicial</p>
+                                <img src="assets/icons/search.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>SEO técnico</p>
                             </div>
                         </div>
                     </div>
@@ -210,7 +212,7 @@
             </div>
         </section>
 
-        <section class="feature-section" aria-labelledby="development-title">
+        <section class="feature-section" aria-labelledby="backend-title">
             <div class="main-container">
                 <div class="feature-grid feature-grid-reverse">
                     <div class="visual-column">
@@ -218,46 +220,57 @@
                             aria-hidden="true"></div>
                     </div>
                     <div class="feature-content reveal">
-                        <h2 class="section-heading section-heading-dark" id="development-title">Desarrollo web</h2>
-                        <p class="section-text section-text-dark">Construimos interfaces, integraciones y paneles
-                            administrativos pensados para crecer con tu operación, usando soluciones simples de
-                            mantener.</p>
-                        <a href="#contacto" class="secondary-link">Explorar desarrollo web <span
+                        <h2 class="section-heading section-heading-dark" id="backend-title">Desarrollo backend</h2>
+                        <p class="section-text section-text-dark">Construimos la parte que no se ve: servidores, APIs y
+                            bases de datos pensados para crecer con tu negocio y fáciles de mantener.</p>
+                        <a href="#contacto" class="secondary-link">Hablemos de tu backend <span
                                 aria-hidden="true">→</span></a>
-                        <div class="feature-item feature-item-light">
-                            <img src="assets/icons/components.svg" loading="lazy" alt=""
-                                class="feature-icon" />
-                            <p>Componentes reutilizables y escalables</p>
+                        <div class="feature-list">
+                            <div class="feature-item feature-item-light">
+                                <img src="assets/icons/bolt.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>APIs seguras y documentadas</p>
+                            </div>
+                            <div class="feature-item feature-item-light">
+                                <img src="assets/icons/grid.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Modelado de bases de datos</p>
+                            </div>
+                            <div class="feature-item feature-item-light">
+                                <img src="assets/icons/form.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Autenticación y roles</p>
+                            </div>
+                            <div class="feature-item feature-item-light">
+                                <img src="assets/icons/circle.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Integraciones con servicios externos</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="feature-section feature-section-dark" aria-labelledby="software-title">
+        <section class="feature-section feature-section-dark" aria-labelledby="fullstack-title">
             <div class="main-container">
                 <div class="feature-grid">
                     <div class="feature-content reveal">
-                        <h2 class="section-heading" id="software-title">Software para procesos reales</h2>
-                        <p class="section-text">Digitalizamos flujos de trabajo con herramientas hechas para tu equipo:
-                            reportes, clientes, inventarios, solicitudes, aprobaciones y operaciones diarias.</p>
-                        <a href="#contacto" class="secondary-link secondary-link-warm">Explorar software <span
+                        <h2 class="section-heading" id="fullstack-title">Aplicaciones full stack</h2>
+                        <p class="section-text">Unimos frontend y backend en un mismo producto: paneles
+                            administrativos, plataformas, portales de clientes y herramientas internas, listos para
+                            producción.</p>
+                        <a href="#contacto" class="secondary-link secondary-link-primary">Cuéntanos tu idea <span
                                 aria-hidden="true">→</span></a>
                         <div class="feature-list">
                             <div class="feature-item">
-                                <img src="assets/icons/search.svg" loading="lazy" alt=""
+                                <img src="assets/icons/components.svg" loading="lazy" alt=""
                                     class="feature-icon" />
-                                <p>Paneles administrativos</p>
+                                <p>Paneles y dashboards</p>
                             </div>
                             <div class="feature-item">
-                                <img src="assets/icons/bolt.svg" loading="lazy" alt=""
-                                    class="feature-icon" />
-                                <p>Automatización de tareas</p>
+                                <img src="assets/icons/form.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Usuarios, permisos y formularios</p>
                             </div>
                             <div class="feature-item">
-                                <img src="assets/icons/circle.svg" loading="lazy" alt=""
-                                    class="feature-icon" />
-                                <p>Integraciones con servicios externos</p>
+                                <img src="assets/icons/bolt.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Despliegue y mantenimiento</p>
                             </div>
                         </div>
                     </div>
@@ -269,48 +282,66 @@
             </div>
         </section>
 
-        <section class="feature-section" aria-labelledby="support-title">
+        <section class="feature-section" aria-labelledby="ux-title">
             <div class="main-container">
                 <div class="feature-grid feature-grid-reverse">
                     <div class="visual-column">
-                        <div class="lottie-visual" data-lottie="assets/lottie/feature-support.json" aria-hidden="true"></div>
+                        <div class="lottie-visual" data-lottie="assets/lottie/feature-support.json"
+                            aria-hidden="true"></div>
                     </div>
                     <div class="feature-content reveal">
-                        <h2 class="section-heading section-heading-dark" id="support-title">Soporte y mejoras continuas
-                        </h2>
-                        <p class="section-text section-text-dark">Acompañamos el lanzamiento y las iteraciones
-                            posteriores para corregir, optimizar y sumar funciones cuando el proyecto lo pide.</p>
-                        <a href="#contacto" class="secondary-link">Explorar soporte <span
+                        <h2 class="section-heading section-heading-dark" id="ux-title">Experiencia de usuario (UX)</h2>
+                        <p class="section-text section-text-dark">Antes de diseñar pantallas entendemos a tus usuarios:
+                            qué necesitan, cómo navegan y dónde se pierden. Así cada decisión de diseño tiene un
+                            porqué.</p>
+                        <a href="#contacto" class="secondary-link">Mejorar mi experiencia <span
                                 aria-hidden="true">→</span></a>
+                        <div class="feature-list">
+                            <div class="feature-item feature-item-light">
+                                <img src="assets/icons/search.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Investigación de usuarios</p>
+                            </div>
+                            <div class="feature-item feature-item-light">
+                                <img src="assets/icons/grid.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Arquitectura de información</p>
+                            </div>
+                            <div class="feature-item feature-item-light">
+                                <img src="assets/icons/components.svg" loading="lazy" alt=""
+                                    class="feature-icon" />
+                                <p>Wireframes y flujos</p>
+                            </div>
+                            <div class="feature-item feature-item-light">
+                                <img src="assets/icons/circle.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Pruebas de usabilidad</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="feature-section feature-section-dark" aria-labelledby="brand-title">
+        <section class="feature-section feature-section-dark" aria-labelledby="ui-title">
             <div class="main-container">
                 <div class="feature-grid">
                     <div class="feature-content reveal">
-                        <h2 class="section-heading" id="brand-title">Diseño gráfico y marca</h2>
-                        <p class="section-text">Le damos forma visual a tu negocio con piezas consistentes para redes,
-                            presentaciones, anuncios, papelería digital y sistemas de identidad.</p>
-                        <a href="#contacto" class="secondary-link secondary-link-warm">Explorar diseño gráfico <span
+                        <h2 class="section-heading" id="ui-title">Diseño de interfaces (UI)</h2>
+                        <p class="section-text">Diseñamos interfaces limpias y coherentes, con un sistema de diseño
+                            que tu equipo puede reutilizar y que se traslada al código sin sorpresas.</p>
+                        <a href="#contacto" class="secondary-link secondary-link-primary">Diseñar mi producto <span
                                 aria-hidden="true">→</span></a>
                         <div class="feature-list">
                             <div class="feature-item">
-                                <img src="assets/icons/search.svg" loading="lazy" alt=""
+                                <img src="assets/icons/components.svg" loading="lazy" alt=""
                                     class="feature-icon" />
-                                <p>Identidad visual</p>
+                                <p>Sistemas de diseño</p>
                             </div>
                             <div class="feature-item">
-                                <img src="assets/icons/bolt.svg" loading="lazy" alt=""
-                                    class="feature-icon" />
-                                <p>Creatividades para redes</p>
+                                <img src="assets/icons/bolt.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Prototipos interactivos</p>
                             </div>
                             <div class="feature-item">
-                                <img src="assets/icons/circle.svg" loading="lazy" alt=""
-                                    class="feature-icon" />
-                                <p>Material comercial</p>
+                                <img src="assets/icons/grid.svg" loading="lazy" alt="" class="feature-icon" />
+                                <p>Diseño responsive</p>
                             </div>
                         </div>
                     </div>
@@ -325,71 +356,68 @@
         <section class="process-section" id="proceso" aria-labelledby="process-title">
             <div class="main-container">
                 <div class="section-header reveal">
-                    <h2 class="section-title" id="process-title">Un proceso claro, de la idea al lanzamiento</h2>
+                    <h2 class="section-title" id="process-title">Un proceso claro, de la idea al despliegue</h2>
                     <p class="section-lead">Cada proyecto avanza por etapas con entregables concretos, para que siempre
                         sepas en qué punto estamos y qué viene después.</p>
                 </div>
                 <ol class="process-grid stagger">
                     <li class="card process-card reveal">
                         <span class="process-step">Paso 01</span>
-                        <img src="assets/icons/process/discovery.svg" loading="lazy" alt=""
-                            class="process-icon" />
+                        <img src="assets/icons/process/discovery.svg" loading="lazy" alt="" class="process-icon" />
                         <h3 class="card-heading">Descubrimiento</h3>
-                        <p class="card-text">Entendemos tu negocio, tus clientes y tus objetivos para definir el
-                            alcance correcto.</p>
+                        <p class="card-text">Entendemos tu negocio y a tus usuarios, y definimos el alcance técnico
+                            del proyecto.</p>
                     </li>
                     <li class="card process-card reveal">
                         <span class="process-step">Paso 02</span>
-                        <img src="assets/icons/process/design.svg" loading="lazy" alt=""
-                            class="process-icon" />
-                        <h3 class="card-heading">Diseño</h3>
-                        <p class="card-text">Creamos la estructura y la propuesta visual, y la validamos contigo antes
-                            de programar.</p>
+                        <img src="assets/icons/process/design.svg" loading="lazy" alt="" class="process-icon" />
+                        <h3 class="card-heading">Diseño UI/UX</h3>
+                        <p class="card-text">Creamos flujos, wireframes y el prototipo visual, y los validamos contigo
+                            antes de programar.</p>
                     </li>
                     <li class="card process-card reveal">
                         <span class="process-step">Paso 03</span>
                         <img src="assets/icons/process/development.svg" loading="lazy" alt=""
                             class="process-icon" />
                         <h3 class="card-heading">Desarrollo</h3>
-                        <p class="card-text">Construimos con código limpio, pruebas en cada etapa y avances que puedes
+                        <p class="card-text">Programamos frontend y backend por iteraciones, con avances que puedes
                             revisar.</p>
                     </li>
                     <li class="card process-card reveal">
                         <span class="process-step">Paso 04</span>
-                        <img src="assets/icons/process/launch.svg" loading="lazy" alt=""
-                            class="process-icon" />
+                        <img src="assets/icons/process/launch.svg" loading="lazy" alt="" class="process-icon" />
                         <h3 class="card-heading">Lanzamiento</h3>
-                        <p class="card-text">Publicamos, medimos y seguimos mejorando con datos reales de tus usuarios.
+                        <p class="card-text">Desplegamos, medimos y seguimos mejorando el producto con datos reales.
                         </p>
                     </li>
                 </ol>
             </div>
         </section>
 
-        <section class="results-section" id="resultados" aria-labelledby="results-title">
+        <section class="results-section" id="ventajas" aria-labelledby="results-title">
             <div class="main-container">
                 <div class="results-heading reveal">
-                    <h2 class="results-title" id="results-title">Construyamos el próximo activo digital de tu marca</h2>
-                    <p class="results-text">Bstudio une estrategia, diseño y tecnología para que tu proyecto se sienta
-                        profesional desde el primer clic.</p>
+                    <h2 class="results-title" id="results-title">Construyamos tu próximo producto web</h2>
+                    <p class="results-text">Unimos diseño UI/UX y desarrollo frontend y backend para que tu web sea
+                        usable, rápida y fácil de mantener.</p>
                 </div>
                 <div class="results-grid stagger">
                     <article class="result-card reveal">
                         <div class="result-inner">
-                            <h3 class="result-number" data-count="39">0%</h3>
-                            <p>Más claridad en la presentación de servicios</p>
+                            <h3 class="result-number" data-count="100" data-suffix="%">0%</h3>
+                            <p>Diseño responsive: tu web funciona en móvil, tablet y escritorio</p>
                         </div>
                     </article>
                     <article class="result-card reveal">
                         <div class="result-inner">
-                            <h3 class="result-number" data-count="90">0%</h3>
-                            <p>Procesos digitales más ordenados</p>
+                            <h3 class="result-number" data-count="3" data-suffix=" en 1">0 en 1</h3>
+                            <p>Diseño, frontend y backend con un mismo equipo y un solo interlocutor</p>
                         </div>
                     </article>
                     <article class="result-card reveal">
                         <div class="result-inner">
-                            <h3 class="result-number" data-count="50">0%</h3>
-                            <p>Mejor consistencia visual de marca</p>
+                            <h3 class="result-number" data-count="24" data-suffix="h">0h</h3>
+                            <p>Tiempo máximo de respuesta a cada consulta</p>
                         </div>
                     </article>
                 </div>
@@ -400,16 +428,17 @@
             <div class="main-container">
                 <div class="cta-card reveal">
                     <div class="cta-content">
-                        <h2 class="cta-title" id="cta-title">¿Tienes un proyecto en mente? Hagámoslo realidad.</h2>
-                        <p class="cta-text">Cuéntanos qué necesitas y te respondemos en menos de 24 horas con una
-                            propuesta clara y sin compromiso.</p>
+                        <h2 class="cta-title" id="cta-title">¿Tienes un proyecto web en mente? Hagámoslo realidad.</h2>
+                        <p class="cta-text">Cuéntanos qué quieres construir, ya sea una web, una aplicación o el
+                            rediseño de tu producto, y te respondemos en menos de 24 horas con una propuesta clara y sin
+                            compromiso.</p>
                         <div class="cta-actions">
-                            <a href="mailto:hola@bstudio.com" class="primary-link">
+                            <a href="mailto:bstudio@gmail.com" class="primary-link">
                                 <span>Quiero trabajar con Bstudio</span>
                                 <img src="assets/icons/arrow-up-right.svg" loading="lazy" alt=""
                                     class="link-icon" />
                             </a>
-                            <a href="mailto:hola@bstudio.com" class="cta-mail">hola@bstudio.com</a>
+                            <a href="mailto:bstudio@gmail.com" class="cta-mail">bstudio@gmail.com</a>
                         </div>
                     </div>
                 </div>
@@ -425,25 +454,8 @@
                         <span class="logo-mark" aria-hidden="true">B</span>
                         <span>Bstudio</span>
                     </a>
-                    <p>Agencia de desarrollo web, software a medida y diseño gráfico.</p>
-                </div>
-                <nav class="footer-nav" aria-label="Enlaces del pie de página">
-                    <p class="footer-label">Navegación</p>
-                    <a href="#inicio">Inicio</a>
-                    <a href="#servicios">Servicios</a>
-                    <a href="#proceso">Proceso</a>
-                    <a href="#resultados">Resultados</a>
-                </nav>
-                <div class="footer-nav">
-                    <p class="footer-label">Servicios</p>
-                    <a href="#web-title">Sitios web</a>
-                    <a href="#development-title">Desarrollo web</a>
-                    <a href="#software-title">Software a medida</a>
-                    <a href="#brand-title">Diseño gráfico</a>
-                </div>
-                <div class="footer-nav">
-                    <p class="footer-label">Contacto</p>
-                    <a href="mailto:hola@bstudio.com">hola@bstudio.com</a>
+                    <p>Diseñamos y desarrollamos productos web que se ven bien, funcionan rápido y son fáciles de
+                        mantener.</p>
                     <div class="footer-social">
                         <a href="#" aria-label="Instagram de Bstudio"><img
                                 src="assets/icons/social/instagram.svg" alt="" loading="lazy" /></a>
@@ -453,10 +465,37 @@
                                 src="assets/icons/social/linkedin.svg" alt="" loading="lazy" /></a>
                     </div>
                 </div>
+                <nav class="footer-nav" aria-label="Enlaces del pie de página">
+                    <p class="footer-label">Navegación</p>
+                    <a href="#inicio">Inicio</a>
+                    <a href="#servicios">Servicios</a>
+                    <a href="#proceso">Proceso</a>
+                    <a href="#ventajas">Ventajas</a>
+                </nav>
+                <div class="footer-nav">
+                    <p class="footer-label">Servicios</p>
+                    <a href="#frontend-title">Desarrollo frontend</a>
+                    <a href="#backend-title">Desarrollo backend</a>
+                    <a href="#fullstack-title">Full stack</a>
+                    <a href="#ux-title">Experiencia UX</a>
+                    <a href="#ui-title">Diseño UI</a>
+                </div>
+                <div class="footer-contact">
+                    <p class="footer-label">Contacto</p>
+                    <a href="mailto:bstudio@gmail.com" class="footer-mail">
+                        <span>bstudio@gmail.com</span>
+                        <img src="assets/icons/arrow-up-right.svg" alt="" loading="lazy" />
+                    </a>
+                    <p class="footer-note">Respondemos en menos de 24 horas.</p>
+                </div>
             </div>
+            <p class="footer-wordmark" aria-hidden="true">Bstudio</p>
             <div class="footer-bottom">
                 <p>© <span id="footer-year">2026</span> Bstudio. Todos los derechos reservados.</p>
-                <a href="#inicio" class="footer-top-link">Volver arriba ↑</a>
+                <a href="#inicio" class="footer-top-link">
+                    <span>Volver arriba</span>
+                    <span class="footer-top-icon" aria-hidden="true">↑</span>
+                </a>
             </div>
         </div>
     </footer>

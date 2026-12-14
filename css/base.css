@@ -2,44 +2,28 @@
    BASE: fuentes, variables, reset, utilidades, botones y animaciones globales
    ========================================================================== */
 
-/* ---------- Fuentes ---------- */
+/* ---------- Fuentes (variables, subconjunto latino) ---------- */
 
 @font-face {
-  font-family: "SpaceGrotesk";
-  src: url("../assets/fonts/space-grotesk-700.woff") format("woff");
-  font-weight: 700;
+  font-family: "Sora";
+  src: url("../assets/fonts/sora-variable.woff2") format("woff2");
+  font-weight: 600 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Poppins";
-  src: url("../assets/fonts/poppins-300.woff2") format("woff2");
-  font-weight: 300;
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 400 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Poppins";
-  src: url("../assets/fonts/poppins-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Poppins";
-  src: url("../assets/fonts/poppins-500.woff2") format("woff2");
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-500.woff2") format("woff2");
   font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Poppins";
-  src: url("../assets/fonts/poppins-600.woff2") format("woff2");
-  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -47,26 +31,35 @@
 /* ---------- Variables ---------- */
 
 :root {
-  --color-cream: #f7f5ef;
-  --color-dark: #121c22;
-  --color-ink: #03101a;
-  --color-muted: #53606a;
-  --color-light-text: #cbd2d9;
-  --color-line: rgba(18, 28, 34, 0.1);
+  /* Paleta: indigo profundo + violeta electrico + acento cian */
+  --color-bg: #f6f6fb;
+  --color-dark: #0d0b1f;
+  --color-ink: #07061a;
+  --color-muted: #5a5e76;
+  --color-light-text: #c9cbe0;
+  --color-line: rgba(13, 11, 31, 0.1);
   --color-white: #ffffff;
-  --color-steel: #94a3b8;
-  --color-warm: #ffad40;
-  --color-warm-deep: #f59d24;
-  --color-warm-soft: #ffebd1;
+  --color-steel: #a0a4c0;
+  --color-primary: #6d4aff;
+  --color-primary-deep: #5530f0;
+  --color-primary-light: #9d86ff;
+  --color-primary-soft: #eeeaff;
+  --color-primary-rgb: 109, 74, 255;
+  --color-accent: #22d3ee;
+  --color-accent-rgb: 34, 211, 238;
+  --color-dark-rgb: 13, 11, 31;
 
-  --font-display: "SpaceGrotesk", Arial, Helvetica, sans-serif;
-  --font-body: "Poppins", Arial, Helvetica, sans-serif;
+  --font-display: "Sora", "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
 
-  --shadow-soft: 0 24px 60px rgba(18, 28, 34, 0.14);
-  --shadow-card: 0 10px 30px rgba(18, 28, 34, 0.06);
+  --shadow-soft: 0 24px 60px rgba(var(--color-dark-rgb), 0.14);
+  --shadow-card: 0 10px 30px rgba(var(--color-dark-rgb), 0.06);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-lg: 28px;
-  --section-space: 5.5rem;
+  --section-space: 8rem;
+  --container-max: 1240px;
+  --container-pad: 3rem;
 }
 
 /* ---------- Reset ---------- */
@@ -86,7 +79,7 @@ body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
-  background: var(--color-cream);
+  background: var(--color-bg);
   color: var(--color-dark);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -105,38 +98,38 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-cream);
+  background: var(--color-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 3px solid var(--color-cream);
+  border: 3px solid var(--color-bg);
   border-radius: 999px;
   background: var(--color-dark);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-warm-deep);
+  background: var(--color-primary);
 }
 
 ::-webkit-scrollbar-thumb:active {
-  background: var(--color-warm);
+  background: var(--color-primary-deep);
 }
 
 ::-webkit-scrollbar-corner {
-  background: var(--color-cream);
+  background: var(--color-bg);
 }
 
 /* Firefox (solo si no hay soporte de ::-webkit-scrollbar, para no anularlo) */
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-color: var(--color-dark) var(--color-cream);
+    scrollbar-color: var(--color-dark) var(--color-bg);
     scrollbar-width: thin;
   }
 }
 
 ::selection {
-  background: var(--color-warm);
-  color: var(--color-ink);
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
 a {
@@ -166,7 +159,7 @@ h3 {
 /* ---------- Utilidades ---------- */
 
 .main-container {
-  width: min(100% - 2rem, 1100px);
+  width: min(100% - 2 * var(--container-pad), var(--container-max));
   margin-inline: auto;
 }
 
@@ -192,8 +185,8 @@ h3 {
   width: 2.1rem;
   height: 2.1rem;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--color-warm), var(--color-warm-deep));
-  color: var(--color-ink);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
+  color: var(--color-white);
   font-family: var(--font-display);
   font-size: 1.15rem;
   line-height: 1;
@@ -216,15 +209,15 @@ h3 {
 .primary-link {
   gap: 1rem;
   padding: 1rem 2rem;
-  background: linear-gradient(271deg, var(--color-warm), var(--color-warm-deep));
-  color: var(--color-ink);
+  background: linear-gradient(271deg, var(--color-primary), var(--color-primary-deep));
+  color: var(--color-white);
   font-size: 1.05rem;
   font-weight: 600;
-  box-shadow: 0 10px 28px rgba(245, 157, 36, 0.3);
+  box-shadow: 0 10px 28px rgba(var(--color-primary-rgb), 0.32);
 }
 
 .primary-link:hover {
-  box-shadow: 0 16px 36px rgba(245, 157, 36, 0.42);
+  box-shadow: 0 16px 36px rgba(var(--color-primary-rgb), 0.45);
 }
 
 .link-icon {
@@ -233,13 +226,17 @@ h3 {
   transition: transform 0.3s var(--ease-out);
 }
 
+.primary-link .link-icon {
+  filter: invert(1);
+}
+
 .primary-link:hover .link-icon {
   transform: rotate(45deg);
 }
 
 .secondary-link {
   gap: 0.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
   padding: 0.65rem 1.5rem;
   border: 1px solid var(--color-dark);
   background: var(--color-dark);
@@ -253,14 +250,14 @@ h3 {
   color: var(--color-dark);
 }
 
-.secondary-link-warm {
-  border-color: var(--color-warm);
-  background: var(--color-warm);
-  color: var(--color-ink);
+.secondary-link-primary {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
-.secondary-link-warm:hover {
-  color: var(--color-warm);
+.secondary-link-primary:hover {
+  color: var(--color-primary-light);
 }
 
 .primary-link:hover,
@@ -308,32 +305,41 @@ body.is-loaded .reveal {
 /* ---------- Responsive ---------- */
 
 @media screen and (min-width: 1280px) {
-  .main-container {
-    width: min(100% - 2rem, 1200px);
+  :root {
+    --container-max: 1360px;
+    --container-pad: 4rem;
+  }
+}
+
+@media screen and (min-width: 1600px) {
+  :root {
+    --container-max: 1480px;
   }
 }
 
 @media screen and (min-width: 1920px) {
-  .main-container {
-    width: min(100% - 2rem, 1300px);
+  :root {
+    --container-max: 1600px;
   }
 }
 
 @media screen and (max-width: 991px) {
-  .main-container {
-    width: min(100% - 2rem, 90%);
+  :root {
+    --section-space: 6rem;
+    --container-pad: 2.25rem;
   }
 }
 
 @media screen and (max-width: 767px) {
   :root {
-    --section-space: 3.5rem;
+    --section-space: 4.5rem;
+    --container-pad: 1.5rem;
   }
 }
 
 @media screen and (max-width: 479px) {
-  .main-container {
-    width: min(100% - 2rem, 100%);
+  :root {
+    --container-pad: 1.25rem;
   }
 
   .primary-link {

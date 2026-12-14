@@ -1,7 +1,7 @@
 /**
  * Animaciones de la página:
  *  - .reveal        aparece al entrar en pantalla
- *  - [data-count]   contador animado de porcentaje
+ *  - [data-count]   contador animado (sufijo opcional en data-suffix, por defecto "%")
  *  - [data-lottie]  animación Lottie (SVG): se carga al acercarse a la
  *                   pantalla y se reproduce una vez cuando es visible
  */
@@ -26,9 +26,10 @@
 
   function animateCounter(counter) {
     const target = Number(counter.dataset.count);
+    const suffix = counter.dataset.suffix ?? "%";
 
     if (prefersReducedMotion || Number.isNaN(target)) {
-      counter.textContent = `${target}%`;
+      counter.textContent = `${target}${suffix}`;
       return;
     }
 
@@ -38,7 +39,7 @@
       const progress = Math.min((now - start) / COUNTER_DURATION, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
 
-      counter.textContent = `${Math.round(target * eased)}%`;
+      counter.textContent = `${Math.round(target * eased)}${suffix}`;
 
       if (progress < 1) {
         requestAnimationFrame(update);

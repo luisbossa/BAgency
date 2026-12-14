@@ -48,9 +48,22 @@
   /* ---------- Scroll: estado de la navbar y enlace activo ---------- */
 
   const links = menu.querySelectorAll(".navbar-link");
+  const linksTrack = menu.querySelector(".navbar-links");
   const sections = Array.from(links, (link) => document.querySelector(link.hash)).filter(Boolean);
   let activeId = "";
   let ticking = false;
+
+  // Desplaza el indicador blanco hasta el enlace activo (solo escritorio).
+  function moveIndicator() {
+    const active = menu.querySelector(".navbar-link.active");
+
+    if (!linksTrack || !active || mobileBreakpoint.matches) {
+      return;
+    }
+
+    linksTrack.style.setProperty("--indicator-x", `${active.offsetLeft}px`);
+    linksTrack.style.setProperty("--indicator-w", `${active.offsetWidth}px`);
+  }
 
   function setActiveLink(id) {
     if (id === activeId) {
@@ -63,12 +76,17 @@
       link.classList.toggle("active", isActive);
       link.toggleAttribute("aria-current", isActive);
     });
+    moveIndicator();
   }
 
   // Activa la última sección enlazada cuyo inicio ya pasó el 45% de la pantalla.
   // Las secciones sin enlace (detalle de servicios) heredan la anterior.
   function updateOnScroll() {
     navbar.classList.toggle("is-scrolled", window.scrollY > 24);
+
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+    navbar.style.setProperty("--progress", progress.toFixed(4));
 
     const threshold = window.innerHeight * 0.45;
     let current = sections[0];
@@ -94,6 +112,22 @@
   }
 
   window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate, { passive: true });
+  window.addEventListener("resize", () => {
+    moveIndicator();
+    requestUpdate();
+  }, { passive: true });
+  mobileBreakpoint.addEventListener("change", moveIndicator);
   updateOnScroll();
+
+  // Coloca el indicador sin animación cuando ya cargaron las fuentes, y anima desde ahí.
+  const placeIndicator = () => {
+    moveIndicator();
+    requestAnimationFrame(() => linksTrack?.classList.add("is-ready"));
+  };
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(placeIndicator);
+  } else {
+    placeIndicator();
+  }
 })();
