@@ -57,7 +57,9 @@ agencia/
 │   │   └── lottie-svg.min.js  Librería Lottie (renderizador SVG)
 │   ├── intro.js               Animación de entrada del vídeo del hero
 │   ├── navbar.js              Menú móvil, estado al hacer scroll, enlace activo
+│   ├── scrollbar.js           Barra de desplazamiento propia (solo con ratón)
 │   ├── main.js                Reveal al hacer scroll, contadores y Lottie
+│   ├── select.js              Desplegables personalizados (páginas con <select>)
 │   └── contact.js             Formulario de presupuesto (solo en contacto.html)
 │
 ├── scripts/
@@ -81,9 +83,9 @@ Los scripts del `<head>` llevan `defer`, así que se ejecutan en orden cuando el
 
 1. `vendor/lottie-svg.min.js`: solo en páginas con Lottie; tiene que ir antes que `main.js`.
 2. `intro.js`: solo en `index.html`.
-3. `navbar.js`
+3. `navbar.js` y `scrollbar.js`: en todas las páginas. `scrollbar.js` cambia la barra nativa por una que flota sobre la página, para que no deje una franja clara junto a las secciones oscuras. Con pantallas táctiles se mantiene la barra del sistema.
 4. `main.js`
-5. `contact.js`: solo en `contacto.html`.
+5. `select.js` y después `contact.js`: solo en `contacto.html`.
 
 ---
 
@@ -103,6 +105,8 @@ Todas las páginas llevan al formulario de `contacto.html`, que es el objetivo d
 `contacto.html` no necesita servidor. Al enviarlo, `js/contact.js` valida los campos y abre el correo del usuario con la solicitud ya redactada para `bstudio@gmail.com`.
 
 Para recibir las solicitudes sin que el usuario salga de la página, crea un formulario en un servicio como [Formspree](https://formspree.io) y pon su URL en el atributo `data-endpoint` del `<form id="quote-form">`. Si ese servicio falla, el script vuelve a abrir el correo para que la solicitud no se pierda. El destinatario se cambia en `data-recipient`.
+
+Los `<select>` se muestran como desplegables propios (`js/select.js`). Se manejan con ratón, táctil y teclado: flechas, Inicio/Fin, Enter, Esc y escribir la primera letra. El `<select>` real sigue dentro del formulario y se actualiza solo, así que el envío no cambia. Para usarlo en otra página, carga `js/select.js` en ella. Para dejar un select con el aspecto nativo, añádele `data-native`.
 
 ## Secciones de la portada
 
@@ -134,9 +138,9 @@ Anclas del detalle de servicios: `#web-title` (páginas web), `#tienda-title` (t
 
    Para el tamaño de icono pequeño, usa la clase `lottie-icon`.
 
-> `about.json` (sección de introducción) está editada: se quitaron los auriculares y la pantalla inclinada muestra la tienda online de un negocio ficticio ("nativa"). Esa imagen va incrustada en el JSON como WebP. Su fuente es `_archivo/lottie/about-mockup.html` (600 × 1096 px), que se renderiza y se deforma a la perspectiva de la página. El original está en `_archivo/lottie/about.original.json`.
+> `about.json` (sección de introducción) está editada: se quitaron los auriculares y la pantalla inclinada muestra la tienda online de un negocio ficticio ("nativa"). Esa imagen va incrustada en el JSON como WebP. Su fuente es `_archivo/lottie/about-mockup.html` (600 × 1096 px), que se renderiza y se deforma a la perspectiva de la página. El arco y la forma azul que flotaban al lado se cambiaron por dos tarjetas: «¡Nuevo pedido!» y «Velocidad 98». Son capas de imagen (WebP) que conservan las animaciones de entrada originales, y su fuente es `_archivo/lottie/about-tarjetas.html` (se capturan a 2× con fondo transparente). El original está en `_archivo/lottie/about.original.json`.
 >
-> Las 5 animaciones `feature-*` están editadas: el logo de la barra del navegador simulado es el de Bstudio (vectorizado con la fuente Sora). En `feature-support` se añadió como capa nueva con fundido de entrada. Si se vuelven a exportar desde el archivo original, habrá que repetir ese cambio.
+> Las 5 animaciones `feature-*` están editadas: el logo de la barra del navegador simulado es el de Bstudio (símbolo «b» y texto vectorizado con la fuente Sora). En `feature-support` se añadió como capa nueva con fundido de entrada. Además, la capa raíz (null) está escalada al 90 % desde el centro, para que el panel y su sombra no queden cortados por el borde del lienzo. Si se vuelven a exportar desde el archivo original, habrá que repetir estos cambios.
 
 No hace falta tocar el JavaScript: `main.js` detecta todos los `[data-lottie]`. Cada uno se descarga cuando está a menos de 400 px de la pantalla y se reproduce una vez al ser visible al 30 %.
 
@@ -207,6 +211,12 @@ El header y el footer se repiten en todas las páginas. Para no editarlos diez v
 2. Ejecuta `python scripts/sincronizar-layout.py` desde la raíz del proyecto.
 
 Cada enlace de la navbar tiene un `data-nav`, y cada página indica su sección con `data-page` en el `<body>` (`inicio`, `servicios`, `proceso` o `nosotros`). `js/navbar.js` marca como activo el enlace que coincide y desliza el indicador blanco hasta él. La navbar pasa a menú desplegable por debajo de 992 px.
+
+### El logo
+
+El símbolo es una «b» geométrica (un trazo vertical y un anillo) en blanco sobre un cuadrado azul degradado, con un «píxel» menta arriba a la derecha. Es un SVG en línea dentro de `.logo-mark`, en el header y en el footer. Los estilos están en `css/base.css` (`.logo-mark`, `.logo-stem`, `.logo-ring`, `.logo-pixel`).
+
+El mismo dibujo aparece en `favicon.ico` (16–256 px) y en el logo de las 5 animaciones `feature-*`, en el grupo «Mark b». Si cambias el símbolo, actualiza esos tres sitios. El favicon anterior está en `_archivo/images/favicon-original.ico`.
 
 ### Crear una página nueva
 

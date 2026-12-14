@@ -127,6 +127,71 @@ html {
   }
 }
 
+/* Barra propia (js/scrollbar.js): flota sobre la página y no deja franja a la
+   derecha. Solo con ratón; en pantallas táctiles queda la barra del sistema. */
+@media (hover: hover) and (pointer: fine) {
+  html.js {
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+  }
+
+  html.js::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.page-scrollbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 400;
+  width: 14px;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.page-scrollbar.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.page-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 6px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  opacity: 0.7;
+  cursor: default;
+  will-change: transform;
+  transition:
+    width 0.3s var(--ease-out),
+    opacity 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out);
+}
+
+.page-scrollbar.is-active .page-scrollbar-thumb {
+  opacity: 0.85;
+}
+
+.page-scrollbar:hover .page-scrollbar-thumb,
+.page-scrollbar.is-dragging .page-scrollbar-thumb {
+  width: 8px;
+  opacity: 1;
+}
+
+.page-scrollbar.is-dragging .page-scrollbar-thumb {
+  background: var(--color-primary-deep);
+}
+
+html.is-scroll-dragging,
+html.is-scroll-dragging * {
+  cursor: default !important;
+  user-select: none !important;
+}
+
 ::selection {
   background: var(--color-primary);
   color: var(--color-white);
@@ -190,17 +255,38 @@ h3 {
   top: 1rem;
 }
 
+/* Símbolo de Bstudio: "b" geométrica con un píxel verde menta */
 .logo-mark {
   display: grid;
   place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
-  color: var(--color-white);
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  line-height: 1;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 28%;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(var(--color-accent-rgb), 0.55), transparent 55%),
+    linear-gradient(140deg, #4a80ff, var(--color-primary-deep) 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.logo-mark svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.logo-stem {
+  fill: var(--color-white);
+}
+
+.logo-ring {
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 5.5;
+}
+
+.logo-pixel {
+  fill: var(--color-accent);
 }
 
 /* ---------- Botones ---------- */

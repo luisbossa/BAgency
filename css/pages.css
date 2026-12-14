@@ -882,8 +882,10 @@
 }
 
 .field textarea {
-  min-height: 8.5rem;
-  resize: vertical;
+  display: block;
+  height: 8.5rem;
+  resize: none;
+  overflow-y: auto;
 }
 
 .field input:focus,
@@ -897,6 +899,217 @@
 
 .field [aria-invalid="true"] {
   border-color: #e5484d;
+}
+
+/* ---- Desplegables (js/select.js) ---- */
+
+/* Sin JavaScript: select nativo con flecha propia */
+.field select {
+  appearance: none;
+  padding-right: 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6.5 8 10.5 12 6.5' fill='none' stroke='%232f6bff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  cursor: pointer;
+}
+
+.select {
+  position: relative;
+}
+
+.select-native {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.55rem 0.55rem 0.55rem 1rem;
+  min-height: 3.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-bg);
+  color: var(--color-dark);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out);
+}
+
+.select-trigger:hover {
+  border-color: rgba(var(--color-primary-rgb), 0.45);
+  background: var(--color-white);
+}
+
+.select-trigger:focus-visible,
+.select.is-open .select-trigger {
+  border-color: var(--color-primary);
+  outline: none;
+  background: var(--color-white);
+  box-shadow: 0 0 0 4px rgba(var(--color-primary-rgb), 0.15);
+}
+
+.select:has(select[aria-invalid="true"]) .select-trigger {
+  border-color: #e5484d;
+}
+
+.select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.35s var(--ease-out);
+}
+
+.select.is-empty .select-value {
+  color: var(--color-muted);
+}
+
+.select-arrow {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 10px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out);
+}
+
+.select-arrow svg,
+.select-check svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.select-arrow svg {
+  transition: transform 0.45s var(--ease-out);
+}
+
+.select-trigger:hover .select-arrow,
+.select.is-open .select-arrow {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.select.is-open .select-arrow svg {
+  transform: rotate(180deg);
+}
+
+.select-list {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  left: 0;
+  z-index: 30;
+  max-height: 18rem;
+  margin: 0;
+  padding: 0.4rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow:
+    0 24px 48px -12px rgba(var(--color-dark-rgb), 0.22),
+    0 4px 12px rgba(var(--color-dark-rgb), 0.06);
+  list-style: none;
+  outline: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top center;
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.35s var(--ease-out),
+    visibility 0s linear 0.35s;
+}
+
+.select.opens-up .select-list {
+  top: auto;
+  bottom: calc(100% + 0.5rem);
+  transform: translateY(6px) scale(0.98);
+  transform-origin: bottom center;
+}
+
+.select.is-open .select-list {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.35s var(--ease-out),
+    visibility 0s;
+}
+
+.select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  color: var(--color-dark);
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out);
+}
+
+.select-option.is-active {
+  background: var(--color-bg);
+}
+
+.select-option[aria-selected="true"] {
+  color: var(--color-primary-deep);
+  font-weight: 600;
+}
+
+.select-option[aria-selected="true"].is-active {
+  background: var(--color-primary-soft);
+}
+
+.select-check {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-dark);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.select-check svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  stroke-width: 2.2;
+}
+
+.select-option[aria-selected="true"] .select-check {
+  opacity: 1;
+  transform: none;
 }
 
 .field-error {
