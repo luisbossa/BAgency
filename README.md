@@ -99,6 +99,8 @@ Los cuatro scripts del `<head>` llevan `defer`, así que se ejecutan en este ord
 
    Para el tamaño de icono pequeño, usa la clase `lottie-icon`.
 
+> Las 5 animaciones `feature-*` están editadas: el logo de la barra del navegador simulado es el de Bstudio (vectorizado con Space Grotesk). En `feature-support` se añadió como capa nueva con fundido de entrada. Si se vuelven a exportar desde el archivo original, habrá que repetir ese cambio.
+
 No hace falta tocar el JavaScript: `main.js` detecta todos los `[data-lottie]`. Cada uno se descarga cuando está a menos de 400 px de la pantalla y se reproduce una vez al ser visible al 30 %.
 
 ### Hacer que un elemento aparezca al hacer scroll
