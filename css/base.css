@@ -31,23 +31,23 @@
 /* ---------- Variables ---------- */
 
 :root {
-  /* Paleta: indigo profundo + violeta electrico + acento cian */
-  --color-bg: #f6f6fb;
-  --color-dark: #0d0b1f;
-  --color-ink: #07061a;
-  --color-muted: #5a5e76;
-  --color-light-text: #c9cbe0;
-  --color-line: rgba(13, 11, 31, 0.1);
+  /* Paleta: azul marino + azul electrico + acento verde menta */
+  --color-bg: #f5f7fb;
+  --color-dark: #0a1222;
+  --color-ink: #050b17;
+  --color-muted: #56627a;
+  --color-light-text: #c4cddd;
+  --color-line: rgba(10, 18, 34, 0.1);
   --color-white: #ffffff;
-  --color-steel: #a0a4c0;
-  --color-primary: #6d4aff;
-  --color-primary-deep: #5530f0;
-  --color-primary-light: #9d86ff;
-  --color-primary-soft: #eeeaff;
-  --color-primary-rgb: 109, 74, 255;
-  --color-accent: #22d3ee;
-  --color-accent-rgb: 34, 211, 238;
-  --color-dark-rgb: 13, 11, 31;
+  --color-steel: #97a3ba;
+  --color-primary: #2f6bff;
+  --color-primary-deep: #1a4fe0;
+  --color-primary-light: #7aa2ff;
+  --color-primary-soft: #e8efff;
+  --color-primary-rgb: 47, 107, 255;
+  --color-accent: #14d9a4;
+  --color-accent-rgb: 20, 217, 164;
+  --color-dark-rgb: 10, 18, 34;
 
   --font-display: "Sora", "Segoe UI", Arial, sans-serif;
   --font-body: "Inter", "Segoe UI", Arial, sans-serif;
@@ -194,8 +194,7 @@ h3 {
 
 /* ---------- Botones ---------- */
 
-.primary-link,
-.secondary-link {
+.primary-link {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
@@ -234,38 +233,11 @@ h3 {
   transform: rotate(45deg);
 }
 
-.secondary-link {
-  gap: 0.5rem;
-  margin-bottom: 2.5rem;
-  padding: 0.65rem 1.5rem;
-  border: 1px solid var(--color-dark);
-  background: var(--color-dark);
-  color: var(--color-white);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.secondary-link:hover {
-  background: transparent;
-  color: var(--color-dark);
-}
-
-.secondary-link-primary {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-white);
-}
-
-.secondary-link-primary:hover {
-  color: var(--color-primary-light);
-}
-
-.primary-link:hover,
-.secondary-link:hover {
+.primary-link:hover {
   transform: translateY(-2px);
 }
 
-:is(.primary-link, .secondary-link, .card-link, .navbar-cta):focus-visible {
+:is(.primary-link, .feature-cta, .card-link, .navbar-cta):focus-visible {
   outline: 3px solid var(--color-steel);
   outline-offset: 4px;
 }

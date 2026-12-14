@@ -365,7 +365,7 @@
   isolation: isolate;
 }
 
-/* Brillo violeta y cian, y línea de luz en el borde superior */
+/* Brillo azul y verde menta, y línea de luz en el borde superior */
 .site-footer::before {
   content: "";
   position: absolute;
@@ -386,10 +386,6 @@
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(var(--color-primary-rgb), 0.9), rgba(var(--color-accent-rgb), 0.7), transparent);
   transform: translateX(-50%);
-}
-
-.site-footer .main-container {
-  container-type: inline-size;
 }
 
 .footer-top {
@@ -537,24 +533,6 @@
   width: 1.1rem;
   height: 1.1rem;
   filter: invert(1);
-}
-
-/* Logotipo gigante que se desvanece: decorativo */
-.footer-wordmark {
-  margin: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(var(--color-primary-rgb), 0.08) 70%, transparent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-family: var(--font-display);
-  font-size: 20vw;
-  font-size: 26.5cqi;
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 0.82;
-  text-align: center;
-  white-space: nowrap;
-  user-select: none;
 }
 
 .footer-bottom {

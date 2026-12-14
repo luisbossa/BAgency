@@ -1,6 +1,6 @@
 # Bstudio — Sitio web de la agencia
 
-Landing page de **Bstudio**, estudio de desarrollo web (frontend, backend y full stack) y de diseño UI/UX.
+Landing page de **Bstudio**, estudio que diseña y desarrolla páginas web, tiendas online y software a medida. Los textos están pensados para vender: lenguaje sencillo para clientes sin conocimientos técnicos y detalles concretos para empresas.
 
 Es un sitio estático hecho con HTML, CSS y JavaScript, sin frameworks ni proceso de compilación. Las ilustraciones animadas usan [Lottie](https://airbnb.io/lottie/) con el renderizador SVG.
 
@@ -84,7 +84,7 @@ Los cuatro scripts del `<head>` llevan `defer`, así que se ejecutan en este ord
 | Ventajas             | `#ventajas`     | Contadores animados                            |
 | Contacto             | `#contacto`     | Anillo giratorio en CSS                        |
 
-Anclas del detalle de servicios: `#frontend-title`, `#backend-title`, `#fullstack-title`, `#ux-title` y `#ui-title`.
+Anclas del detalle de servicios: `#web-title` (páginas web), `#tienda-title` (tiendas online), `#software-title` (software a medida), `#ux-title` (experiencia de usuario) y `#ui-title` (diseño e imagen).
 
 ---
 
@@ -108,6 +108,10 @@ No hace falta tocar el JavaScript: `main.js` detecta todos los `[data-lottie]`. 
 ### Hacer que un elemento aparezca al hacer scroll
 
 Añádele la clase `reveal`. Si el contenedor de un grupo de tarjetas lleva la clase `stagger`, cada tarjeta aparece con un pequeño retraso respecto a la anterior.
+
+### Destacar una palabra en un título
+
+Envuelve la palabra en `<span class="mark">…</span>`. Si está dentro de un bloque `.reveal`, el subrayado de pincel verde menta se dibuja cuando el bloque aparece en pantalla. El trazo es un SVG dentro de `.mark` en `css/sections.css`.
 
 ### Añadir un contador
 
@@ -133,21 +137,22 @@ Sora e Inter son fuentes variables: un único archivo cubre todos los pesos (Sor
 Los colores están en las variables de `:root`, en `css/base.css`:
 
 ```css
---color-dark: #0d0b1f;          /* índigo: secciones oscuras y textos */
---color-primary: #6d4aff;       /* violeta de marca: botones, iconos, acentos */
---color-primary-deep: #5530f0;  /* violeta oscuro: degradados y hover */
---color-primary-soft: #eeeaff;  /* lavanda: fondo de Ventajas */
---color-accent: #22d3ee;        /* cian: detalles secundarios */
---color-bg: #f6f6fb;            /* fondo claro */
+--color-dark: #0a1222;          /* azul marino: secciones oscuras y textos */
+--color-primary: #2f6bff;       /* azul eléctrico de marca: botones, iconos, acentos */
+--color-primary-deep: #1a4fe0;  /* azul oscuro: degradados y hover */
+--color-primary-soft: #e8efff;  /* azul muy claro: fondo de Ventajas */
+--color-accent: #14d9a4;        /* verde menta: detalles secundarios */
+--color-bg: #f5f7fb;            /* fondo claro */
 ```
 
-Las variables `--color-*-rgb` (por ejemplo `--color-primary-rgb: 109, 74, 255`) guardan el mismo color en formato `r, g, b` para usarlo con transparencia: `rgba(var(--color-primary-rgb), 0.3)`. Si cambias un color, actualiza también su versión `-rgb`.
+Las variables `--color-*-rgb` (por ejemplo `--color-primary-rgb: 47, 107, 255`) guardan el mismo color en formato `r, g, b` para usarlo con transparencia: `rgba(var(--color-primary-rgb), 0.3)`. Si cambias un color, actualiza también su versión `-rgb`.
 
 Los colores que no dependen del CSS hay que cambiarlos aparte:
 
-- **Iconos SVG** (`assets/icons/`): violeta `#7C5CFF` / `#6D4AFF` escrito dentro de cada archivo.
-- **Animaciones Lottie** (`assets/lottie/`): los colores están dentro del JSON. Se recolorearon de naranja a violeta, y de azul pizarra a índigo, conservando la luminosidad de cada tono.
+- **Iconos SVG** (`assets/icons/`): azul `#4F84FF` / `#2F6BFF` escrito dentro de cada archivo.
+- **Animaciones Lottie** (`assets/lottie/`): los colores están dentro del JSON. Los tonos de marca están en azul eléctrico y los fondos oscuros en azul marino, conservando la luminosidad de cada tono original.
 - **`<meta name="theme-color">`** en `index.html`.
+- **Degradados de las tarjetas de Ventajas** (`.result-card` y `.result-inner` en `css/sections.css`).
 
 ### Cambiar el ancho y el espaciado
 
