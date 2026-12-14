@@ -1,0 +1,647 @@
+/* ==========================================================================
+   SECCIONES: cinta, sobre nosotros, servicios, detalle de servicios,
+   proceso, resultados y contacto
+   ========================================================================== */
+
+/* ---------- Cabecera comun de seccion ---------- */
+
+.section-header {
+  max-width: 42rem;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+}
+
+.section-title {
+  margin-bottom: 1rem;
+  color: var(--color-dark);
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.section-lead {
+  margin-bottom: 0;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.services-section,
+.feature-section,
+.process-section,
+.results-section,
+.cta-section {
+  padding-block: var(--section-space);
+}
+
+/* ---------- Tarjetas (servicios y proceso) ---------- */
+
+.card {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.card-heading {
+  margin-bottom: 0.6rem;
+  color: var(--color-dark);
+  font-size: 1.406rem;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.card-text {
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Retraso escalonado de la aparición en grupos de tarjetas */
+.stagger > :nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.stagger > :nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.stagger > :nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+/* ---------- Cinta de servicios ---------- */
+
+.marquee {
+  overflow: hidden;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--color-line);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marquee-list li {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  white-space: nowrap;
+}
+
+.marquee-list li::after {
+  content: "✦";
+  color: var(--color-warm);
+  font-size: 0.9em;
+}
+
+/* ---------- Columnas con animacion Lottie ---------- */
+
+.intro-grid,
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.feature-grid {
+  gap: 3rem;
+}
+
+.content-column,
+.feature-content {
+  min-width: 0;
+}
+
+.visual-column {
+  position: relative;
+  min-width: 0;
+}
+
+.visual-column::before {
+  content: "";
+  position: absolute;
+  inset: 12% 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 173, 64, 0.22), transparent 68%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.feature-section-dark .visual-column::before {
+  background: radial-gradient(circle, rgba(255, 173, 64, 0.16), transparent 68%);
+}
+
+.lottie-visual {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 24rem;
+}
+
+.lottie-visual-large {
+  min-height: 28rem;
+}
+
+.lottie-icon {
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: 1.25rem;
+}
+
+.lottie-visual svg,
+.lottie-icon svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ---------- Sobre Bstudio ---------- */
+
+.intro-section {
+  padding-block: 7rem 3.75rem;
+}
+
+.intro-heading {
+  max-width: 13ch;
+  margin-bottom: 1.5rem;
+  color: var(--color-dark);
+  font-size: clamp(2.35rem, 5vw, 3.85rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.intro-text {
+  max-width: 31rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.intro-points {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.intro-points li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.intro-points li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2303101a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 0.8rem no-repeat,
+    var(--color-warm);
+}
+
+/* ---------- Servicios ---------- */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.service-card {
+  padding: 2.25rem 2rem;
+}
+
+body.is-loaded .service-card.reveal {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    box-shadow 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out);
+}
+
+.service-card.is-visible:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 173, 64, 0.6);
+  box-shadow: var(--shadow-soft);
+  transition-delay: 0s;
+}
+
+.service-index {
+  position: absolute;
+  top: 1.75rem;
+  right: 2rem;
+  color: rgba(18, 28, 34, 0.18);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid var(--color-warm);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.card-link span {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.card-link:hover span {
+  transform: translateX(4px);
+}
+
+/* ---------- Detalle de servicios ---------- */
+
+.feature-section-dark {
+  background: var(--color-dark);
+}
+
+.section-heading {
+  margin-bottom: 1.5rem;
+  color: var(--color-white);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.section-heading-dark {
+  color: var(--color-dark);
+}
+
+.section-text {
+  max-width: 30rem;
+  margin-bottom: 1.75rem;
+  color: var(--color-light-text);
+  line-height: 1.65;
+}
+
+.section-text-dark {
+  color: var(--color-muted);
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.feature-item:hover {
+  border-color: rgba(255, 173, 64, 0.4);
+  background: rgba(255, 173, 64, 0.08);
+}
+
+.feature-item p {
+  margin-bottom: 0;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.feature-item-light {
+  display: inline-flex;
+  margin-top: 0.5rem;
+  border-color: var(--color-line);
+  background: var(--color-white);
+}
+
+.feature-item-light p {
+  color: var(--color-dark);
+}
+
+.feature-icon {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ---------- Proceso ---------- */
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process-card {
+  padding: 2rem 1.6rem;
+}
+
+.process-card:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 3.1rem;
+  right: -1.25rem;
+  width: 1.25rem;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--color-warm) 0 4px, transparent 4px 8px);
+}
+
+.process-step {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-warm-soft);
+  color: #8a5410;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.process-icon {
+  width: auto;
+  height: 4rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Resultados ---------- */
+
+.results-section {
+  background: var(--color-warm-soft);
+}
+
+.results-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.results-title {
+  width: min(100%, 887px);
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+}
+
+.results-text {
+  max-width: 36.8rem;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.7rem;
+}
+
+.result-card {
+  padding: 2px;
+  border-top-left-radius: 24px;
+  border-bottom-right-radius: 15%;
+  background: linear-gradient(156deg, #af6a11 32%, #fccd8f);
+}
+
+body.is-loaded .result-card.reveal {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    box-shadow 0.45s var(--ease-out);
+}
+
+.result-card.is-visible:hover {
+  transform: translateY(-6px) rotate(-0.5deg);
+  box-shadow: 0 24px 50px rgba(175, 106, 17, 0.28);
+  transition-delay: 0s;
+}
+
+.result-inner {
+  min-height: 100%;
+  padding: 2rem;
+  border-top-left-radius: 22px;
+  border-bottom-right-radius: 15%;
+  background: radial-gradient(circle, #ffc06b, #ffa023);
+}
+
+.result-number {
+  margin-bottom: 1rem;
+  color: #5a3b11;
+  font-size: clamp(4.4rem, 10vw, 7.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+}
+
+.result-inner p {
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.result-image {
+  width: 9rem;
+}
+
+/* ---------- Contacto ---------- */
+
+.cta-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.5rem, 6vw, 5rem);
+  border-radius: clamp(24px, 4vw, 44px);
+  background:
+    linear-gradient(100deg, rgba(18, 28, 34, 0.96) 25%, rgba(18, 28, 34, 0.55) 100%),
+    url("../assets/images/cta-team.webp") center / cover no-repeat,
+    var(--color-dark);
+  box-shadow: var(--shadow-soft);
+}
+
+.cta-card::after {
+  content: "";
+  position: absolute;
+  right: -6rem;
+  bottom: -6rem;
+  width: 22rem;
+  height: 22rem;
+  border: 2px solid rgba(255, 173, 64, 0.35);
+  border-radius: 50%;
+  animation: spin-slow 20s linear infinite;
+  pointer-events: none;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 38rem;
+}
+
+.cta-title {
+  margin-bottom: 1.25rem;
+  color: var(--color-white);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.cta-text {
+  max-width: 30rem;
+  margin-bottom: 2.25rem;
+  color: var(--color-light-text);
+  line-height: 1.65;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cta-mail {
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--color-white);
+  font-weight: 500;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.cta-mail:hover {
+  border-color: var(--color-warm);
+  color: var(--color-warm);
+}
+
+/* ---------- Responsive ---------- */
+
+@media screen and (max-width: 991px) {
+  .intro-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .feature-grid-reverse .visual-column {
+    order: 2;
+  }
+
+  .services-grid {
+    gap: 1rem;
+  }
+
+  .service-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-card::after {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .intro-section {
+    padding-block: 3.5rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .services-grid,
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-heading {
+    max-width: none;
+  }
+
+  .lottie-visual {
+    min-height: 18rem;
+  }
+
+  .lottie-visual-large {
+    min-height: 20rem;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .content-column,
+  .feature-content,
+  .card,
+  .cta-content {
+    text-align: center;
+  }
+
+  .lottie-icon,
+  .process-icon {
+    margin-inline: auto;
+  }
+
+  .intro-points {
+    justify-items: center;
+  }
+
+  .intro-heading {
+    font-size: 2.3rem;
+  }
+
+  .feature-list,
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-inner {
+    padding: 1.6rem;
+  }
+
+  .cta-actions {
+    justify-content: center;
+  }
+}

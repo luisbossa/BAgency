@@ -1,0 +1,312 @@
+/* ==========================================================================
+   BASE: fuentes, variables, reset, utilidades, botones y animaciones globales
+   ========================================================================== */
+
+/* ---------- Fuentes ---------- */
+
+@font-face {
+  font-family: "SpaceGrotesk";
+  src: url("../assets/fonts/space-grotesk-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/poppins-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/poppins-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/poppins-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/poppins-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Variables ---------- */
+
+:root {
+  --color-cream: #f7f5ef;
+  --color-dark: #121c22;
+  --color-ink: #03101a;
+  --color-muted: #53606a;
+  --color-light-text: #cbd2d9;
+  --color-line: rgba(18, 28, 34, 0.1);
+  --color-white: #ffffff;
+  --color-steel: #94a3b8;
+  --color-warm: #ffad40;
+  --color-warm-deep: #f59d24;
+  --color-warm-soft: #ffebd1;
+
+  --font-display: "SpaceGrotesk", Arial, Helvetica, sans-serif;
+  --font-body: "Poppins", Arial, Helvetica, sans-serif;
+
+  --shadow-soft: 0 24px 60px rgba(18, 28, 34, 0.14);
+  --shadow-card: 0 10px 30px rgba(18, 28, 34, 0.06);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-lg: 28px;
+  --section-space: 5.5rem;
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--color-cream);
+  color: var(--color-dark);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-warm);
+  color: var(--color-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+p,
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* ---------- Utilidades ---------- */
+
+.main-container {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 300;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--color-dark);
+  color: var(--color-white);
+  transition: top 0.25s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--color-warm), var(--color-warm-deep));
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* ---------- Botones ---------- */
+
+.primary-link,
+.secondary-link {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.primary-link {
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(271deg, var(--color-warm), var(--color-warm-deep));
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(245, 157, 36, 0.3);
+}
+
+.primary-link:hover {
+  box-shadow: 0 16px 36px rgba(245, 157, 36, 0.42);
+}
+
+.link-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.primary-link:hover .link-icon {
+  transform: rotate(45deg);
+}
+
+.secondary-link {
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding: 0.65rem 1.5rem;
+  border: 1px solid var(--color-dark);
+  background: var(--color-dark);
+  color: var(--color-white);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.secondary-link:hover {
+  background: transparent;
+  color: var(--color-dark);
+}
+
+.secondary-link-warm {
+  border-color: var(--color-warm);
+  background: var(--color-warm);
+  color: var(--color-ink);
+}
+
+.secondary-link-warm:hover {
+  color: var(--color-warm);
+}
+
+.primary-link:hover,
+.secondary-link:hover {
+  transform: translateY(-2px);
+}
+
+:is(.primary-link, .secondary-link, .card-link, .navbar-cta):focus-visible {
+  outline: 3px solid var(--color-steel);
+  outline-offset: 4px;
+}
+
+/* ---------- Aparicion al hacer scroll (js/main.js) ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+body.is-loaded .reveal {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes spin-slow {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media screen and (min-width: 1280px) {
+  .main-container {
+    width: min(100% - 2rem, 1200px);
+  }
+}
+
+@media screen and (min-width: 1920px) {
+  .main-container {
+    width: min(100% - 2rem, 1300px);
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .main-container {
+    width: min(100% - 2rem, 90%);
+  }
+}
+
+@media screen and (max-width: 767px) {
+  :root {
+    --section-space: 3.5rem;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .main-container {
+    width: min(100% - 2rem, 100%);
+  }
+
+  .primary-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

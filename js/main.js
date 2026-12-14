@@ -1,0 +1,139 @@
+/**
+ * Animaciones de la página:
+ *  - .reveal        aparece al entrar en pantalla
+ *  - [data-count]   contador animado de porcentaje
+ *  - [data-lottie]  animación Lottie (SVG): se carga al acercarse a la
+ *                   pantalla y se reproduce una vez cuando es visible
+ */
+(() => {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealElements = document.querySelectorAll(".reveal");
+  const counters = document.querySelectorAll("[data-count]");
+  const lottieElements = document.querySelectorAll("[data-lottie]");
+  const lottieAnimations = new Map();
+
+  document.body.classList.add("is-loaded");
+
+  /* ---------- Reveal ---------- */
+
+  function showElement(element) {
+    element.classList.add("is-visible");
+  }
+
+  /* ---------- Contadores ---------- */
+
+  const COUNTER_DURATION = 1100;
+
+  function animateCounter(counter) {
+    const target = Number(counter.dataset.count);
+
+    if (prefersReducedMotion || Number.isNaN(target)) {
+      counter.textContent = `${target}%`;
+      return;
+    }
+
+    const start = performance.now();
+
+    function update(now) {
+      const progress = Math.min((now - start) / COUNTER_DURATION, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      counter.textContent = `${Math.round(target * eased)}%`;
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  /* ---------- Lottie ---------- */
+
+  function loadLottie(element) {
+    if (lottieAnimations.has(element)) {
+      return lottieAnimations.get(element);
+    }
+
+    if (!window.lottie) {
+      return null;
+    }
+
+    const animation = window.lottie.loadAnimation({
+      container: element,
+      renderer: "svg",
+      loop: false,
+      autoplay: false,
+      path: element.dataset.lottie,
+      rendererSettings: {
+        preserveAspectRatio: "xMidYMid meet",
+        progressiveLoad: true,
+      },
+    });
+
+    animation.isReady = false;
+    animation.addEventListener("DOMLoaded", () => {
+      animation.isReady = true;
+
+      if (prefersReducedMotion) {
+        animation.goToAndStop(animation.totalFrames - 1, true);
+      } else if (animation.playWhenReady) {
+        animation.goToAndPlay(0, true);
+      }
+    });
+
+    lottieAnimations.set(element, animation);
+    return animation;
+  }
+
+  function playLottie(element) {
+    const animation = loadLottie(element);
+
+    if (!animation || prefersReducedMotion) {
+      return;
+    }
+
+    if (animation.isReady) {
+      animation.goToAndPlay(0, true);
+    } else {
+      animation.playWhenReady = true;
+    }
+  }
+
+  /* ---------- Observadores ---------- */
+
+  // Ejecuta `callback` una sola vez por elemento cuando entra en pantalla.
+  function onceVisible(elements, callback, options) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          callback(entry.target);
+        }
+      });
+    }, options);
+
+    elements.forEach((element) => observer.observe(element));
+  }
+
+  if ("IntersectionObserver" in window) {
+    onceVisible(revealElements, showElement, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+    onceVisible(counters, animateCounter, { threshold: 0.45 });
+    // Precarga el JSON cuando falta poco para verlo...
+    onceVisible(lottieElements, loadLottie, { rootMargin: "400px 0px" });
+    // ...y lo reproduce cuando ya es visible.
+    onceVisible(lottieElements, playLottie, { threshold: 0.3 });
+  } else {
+    revealElements.forEach(showElement);
+    counters.forEach(animateCounter);
+    lottieElements.forEach(playLottie);
+  }
+
+  /* ---------- Año del footer ---------- */
+
+  const footerYear = document.getElementById("footer-year");
+
+  if (footerYear) {
+    footerYear.textContent = String(new Date().getFullYear());
+  }
+})();

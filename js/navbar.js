@@ -1,159 +1,99 @@
-const navbarToggle = document.getElementById("navbar-toggle");
-const navbarMenu = document.getElementById("navbar-menu");
-const mobileBreakpoint = window.matchMedia("(max-width: 768px)");
-const introVideo = document.getElementById("intro-video");
-const heroVideoFrame = document.querySelector(".hero-video-frame");
+/**
+ * Navbar: menú móvil, estado al hacer scroll y enlace activo según la sección.
+ */
+(() => {
+  const navbar = document.getElementById("navbar");
+  const toggle = document.getElementById("navbar-toggle");
+  const menu = document.getElementById("navbar-menu");
+  const mobileBreakpoint = window.matchMedia("(max-width: 768px)");
 
-function setMenuState(isOpen) {
-  navbarMenu.classList.toggle("active", isOpen);
-  navbarToggle.setAttribute("aria-expanded", String(isOpen));
-  navbarToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Cerrar menu" : "Abrir menu",
-  );
-  document.body.classList.toggle(
-    "menu-open",
-    isOpen && mobileBreakpoint.matches,
-  );
-}
-
-navbarToggle.addEventListener("click", () => {
-  const isOpen = navbarToggle.getAttribute("aria-expanded") === "true";
-  setMenuState(!isOpen);
-});
-
-document.querySelectorAll(".navbar-link, .navbar-cta").forEach((link) => {
-  link.addEventListener("click", () => setMenuState(false));
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    setMenuState(false);
-  }
-});
-
-document.addEventListener("click", (event) => {
-  const isOpen = navbarToggle.getAttribute("aria-expanded") === "true";
-  const clickedInsideNav = event.target.closest(".navbar");
-
-  if (isOpen && !clickedInsideNav) {
-    setMenuState(false);
-  }
-});
-
-mobileBreakpoint.addEventListener("change", () => setMenuState(false));
-
-function finishIntro() {
-  document.body.classList.remove("intro-loading");
-  document.body.classList.add("intro-done");
-}
-
-function playHeroIntro() {
-  if (!introVideo || !heroVideoFrame) {
-    finishIntro();
+  if (!navbar || !toggle || !menu) {
     return;
   }
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+  /* ---------- Menú móvil ---------- */
 
-  if (prefersReducedMotion) {
-    finishIntro();
-    return;
+  const isMenuOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+  function setMenuState(isOpen) {
+    menu.classList.toggle("active", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+    document.body.classList.toggle("menu-open", isOpen && mobileBreakpoint.matches);
   }
 
-  window.scrollTo(0, 0);
+  toggle.addEventListener("click", () => setMenuState(!isMenuOpen()));
 
-  const targetRect = heroVideoFrame.getBoundingClientRect();
-  const targetRadius = window.getComputedStyle(heroVideoFrame).borderRadius;
-
-  introVideo.style.inset = "0 auto auto 0";
-  introVideo.style.width = "100vw";
-  introVideo.style.height = "100vh";
-  introVideo.style.transition = "none";
-
-  window.requestAnimationFrame(() => {
-    window.requestAnimationFrame(() => {
-      introVideo.style.transition =
-        "top 1.05s cubic-bezier(0.76, 0, 0.24, 1), left 1.05s cubic-bezier(0.76, 0, 0.24, 1), width 1.05s cubic-bezier(0.76, 0, 0.24, 1), height 1.05s cubic-bezier(0.76, 0, 0.24, 1), border-radius 1.05s cubic-bezier(0.76, 0, 0.24, 1)";
-      introVideo.style.top = `${targetRect.top}px`;
-      introVideo.style.left = `${targetRect.left}px`;
-      introVideo.style.width = `${targetRect.width}px`;
-      introVideo.style.height = `${targetRect.height}px`;
-      introVideo.style.borderRadius = targetRadius;
-    });
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      setMenuState(false);
+    }
   });
 
-  let introFinished = false;
+  document.addEventListener("click", (event) => {
+    if (isMenuOpen() && !event.target.closest(".navbar")) {
+      setMenuState(false);
+    }
+  });
 
-  function completeIntro() {
-    if (introFinished) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isMenuOpen()) {
+      setMenuState(false);
+      toggle.focus();
+    }
+  });
+
+  mobileBreakpoint.addEventListener("change", () => setMenuState(false));
+
+  /* ---------- Scroll: estado de la navbar y enlace activo ---------- */
+
+  const links = menu.querySelectorAll(".navbar-link");
+  const sections = Array.from(links, (link) => document.querySelector(link.hash)).filter(Boolean);
+  let activeId = "";
+  let ticking = false;
+
+  function setActiveLink(id) {
+    if (id === activeId) {
       return;
     }
 
-    introFinished = true;
-    introVideo.remove();
-    finishIntro();
+    activeId = id;
+    links.forEach((link) => {
+      const isActive = link.hash === `#${id}`;
+      link.classList.toggle("active", isActive);
+      link.toggleAttribute("aria-current", isActive);
+    });
   }
 
-  introVideo.addEventListener("transitionend", (event) => {
-    if (event.propertyName === "width") {
-      completeIntro();
+  // Activa la última sección enlazada cuyo inicio ya pasó el 45% de la pantalla.
+  // Las secciones sin enlace (detalle de servicios) heredan la anterior.
+  function updateOnScroll() {
+    navbar.classList.toggle("is-scrolled", window.scrollY > 24);
+
+    const threshold = window.innerHeight * 0.45;
+    let current = sections[0];
+
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= threshold) {
+        current = section;
+      }
     }
-  });
 
-  window.setTimeout(completeIntro, 1400);
-}
-
-window.addEventListener("load", playHeroIntro);
-
-/* Estado de la navbar al hacer scroll */
-const navbar = document.getElementById("navbar");
-
-function updateNavbarState() {
-  navbar.classList.toggle("is-scrolled", window.scrollY > 24);
-}
-
-updateNavbarState();
-window.addEventListener("scroll", updateNavbarState, { passive: true });
-
-/* Enlace activo segun la seccion visible */
-const navLinks = document.querySelectorAll(".navbar-link");
-const trackedSections = Array.from(navLinks)
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
-
-function setActiveLink(id) {
-  navLinks.forEach((link) => {
-    const isActive = link.getAttribute("href") === `#${id}`;
-    link.classList.toggle("active", isActive);
-    if (isActive) {
-      link.setAttribute("aria-current", "true");
-    } else {
-      link.removeAttribute("aria-current");
+    if (current) {
+      setActiveLink(current.id);
     }
-  });
-}
 
-if ("IntersectionObserver" in window && trackedSections.length) {
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveLink(entry.target.id);
-        }
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px" },
-  );
+    ticking = false;
+  }
 
-  trackedSections.forEach((section) => sectionObserver.observe(section));
-}
+  function requestUpdate() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateOnScroll);
+    }
+  }
 
-/* Ano actual en el footer */
-const footerYear = document.getElementById("footer-year");
-
-if (footerYear) {
-  footerYear.textContent = String(new Date().getFullYear());
-}
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate, { passive: true });
+  updateOnScroll();
+})();
