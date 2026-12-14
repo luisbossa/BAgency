@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="La página que buscas no existe o ha cambiado de dirección." />
+    <meta name="theme-color" content="#0a1222" />
+    <title>Página no encontrada | Bstudio</title>
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+    <link rel="preload" href="assets/fonts/sora-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="js/navbar.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <!-- layout:header (se sincroniza con scripts/sincronizar-layout.py) -->
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo" aria-label="Bstudio, ir al inicio">
+                <span class="logo-mark" aria-hidden="true">B</span>
+                <span>Bstudio</span>
+            </a>
+
+            <button class="navbar-toggle" id="navbar-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="navbar-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navbar-menu" id="navbar-menu" aria-label="Navegación principal">
+                <div class="navbar-links">
+                    <span class="navbar-indicator" aria-hidden="true"></span>
+                    <a href="index.html" class="navbar-link" data-nav="inicio"><span>Inicio</span></a>
+                    <a href="servicios.html" class="navbar-link" data-nav="servicios"><span>Servicios</span></a>
+                    <a href="como-trabajamos.html" class="navbar-link" data-nav="proceso"><span>Cómo trabajamos</span></a>
+                    <a href="nosotros.html" class="navbar-link" data-nav="nosotros"><span>Nosotros</span></a>
+                </div>
+                <a href="contacto.html" class="navbar-cta">
+                    <span>Pedir presupuesto</span>
+                    <span class="navbar-cta-icon" aria-hidden="true"><img src="assets/icons/arrow-up-right.svg"
+                            alt="" /></span>
+                </a>
+            </nav>
+
+            <span class="navbar-progress" aria-hidden="true"></span>
+        </div>
+    </header>
+    <!-- /layout:header -->
+
+    <main class="page-main" id="contenido">
+        <section class="not-found" aria-labelledby="page-title">
+            <div>
+                <p class="not-found-code" aria-hidden="true">404</p>
+                <h1 class="page-title" id="page-title">Esta página se ha perdido</h1>
+                <p class="page-lead" style="margin-inline:auto">Puede que la dirección haya cambiado. Te ayudamos a
+                    encontrar lo que buscas.</p>
+                <div class="page-actions" style="justify-content:center">
+                    <a href="index.html" class="primary-link">
+                        <span>Volver al inicio</span>
+                        <img src="assets/icons/arrow-up-right.svg" alt="" class="link-icon" />
+                    </a>
+                    <a href="servicios.html" class="text-link">Ver servicios <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- layout:footer (se sincroniza con scripts/sincronizar-layout.py) -->
+    <footer class="site-footer">
+        <div class="main-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo-mark" aria-hidden="true">B</span>
+                        <span>Bstudio</span>
+                    </a>
+                    <p>Páginas web, tiendas online y software a medida para negocios que quieren vender más y
+                        trabajar mejor.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram de Bstudio"><img
+                                src="assets/icons/social/instagram.svg" alt="" loading="lazy" /></a>
+                        <a href="#" aria-label="Facebook de Bstudio"><img src="assets/icons/social/facebook.svg"
+                                alt="" loading="lazy" /></a>
+                        <a href="#" aria-label="LinkedIn de Bstudio"><img
+                                src="assets/icons/social/linkedin.svg" alt="" loading="lazy" /></a>
+                    </div>
+                </div>
+                <nav class="footer-nav" aria-label="Páginas del sitio">
+                    <p class="footer-label">Bstudio</p>
+                    <a href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios</a>
+                    <a href="como-trabajamos.html">Cómo trabajamos</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </nav>
+                <nav class="footer-nav" aria-label="Servicios">
+                    <p class="footer-label">Servicios</p>
+                    <a href="paginas-web.html">Páginas web</a>
+                    <a href="tiendas-online.html">Tiendas online</a>
+                    <a href="software-a-medida.html">Software a medida</a>
+                    <a href="diseno-ux-ui.html">Diseño UX/UI</a>
+                </nav>
+                <div class="footer-contact">
+                    <p class="footer-label">Contacto</p>
+                    <a href="mailto:bstudio@gmail.com" class="footer-mail">
+                        <span>bstudio@gmail.com</span>
+                        <img src="assets/icons/arrow-up-right.svg" alt="" loading="lazy" />
+                    </a>
+                    <p class="footer-note">Presupuesto sin compromiso en menos de 24 horas.</p>
+                    <a href="contacto.html" class="footer-quote">Pedir presupuesto <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="footer-year">2026</span> Bstudio. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="privacidad.html" class="footer-legal-link">Política de privacidad</a>
+                    <a href="#" class="footer-top-link">
+                        <span>Volver arriba</span>
+                        <span class="footer-top-icon" aria-hidden="true">↑</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- /layout:footer -->
+</body>
+
+</html>

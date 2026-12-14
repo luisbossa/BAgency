@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Cuéntanos tu proyecto en menos de 2 minutos y te respondemos en menos de 24 horas con una propuesta y un presupuesto sin compromiso." />
+    <meta name="theme-color" content="#0a1222" />
+    <title>Pide tu presupuesto | Bstudio</title>
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+    <link rel="preload" href="assets/fonts/sora-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="js/navbar.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/contact.js" defer></script>
+</head>
+
+<body>
+    <!-- layout:header (se sincroniza con scripts/sincronizar-layout.py) -->
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo" aria-label="Bstudio, ir al inicio">
+                <span class="logo-mark" aria-hidden="true">B</span>
+                <span>Bstudio</span>
+            </a>
+
+            <button class="navbar-toggle" id="navbar-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="navbar-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navbar-menu" id="navbar-menu" aria-label="Navegación principal">
+                <div class="navbar-links">
+                    <span class="navbar-indicator" aria-hidden="true"></span>
+                    <a href="index.html" class="navbar-link" data-nav="inicio"><span>Inicio</span></a>
+                    <a href="servicios.html" class="navbar-link" data-nav="servicios"><span>Servicios</span></a>
+                    <a href="como-trabajamos.html" class="navbar-link" data-nav="proceso"><span>Cómo trabajamos</span></a>
+                    <a href="nosotros.html" class="navbar-link" data-nav="nosotros"><span>Nosotros</span></a>
+                </div>
+                <a href="contacto.html" class="navbar-cta">
+                    <span>Pedir presupuesto</span>
+                    <span class="navbar-cta-icon" aria-hidden="true"><img src="assets/icons/arrow-up-right.svg"
+                            alt="" /></span>
+                </a>
+            </nav>
+
+            <span class="navbar-progress" aria-hidden="true"></span>
+        </div>
+    </header>
+    <!-- /layout:header -->
+
+    <main class="page-main" id="contenido">
+        <section class="page-hero" aria-labelledby="page-title">
+            <div class="main-container page-hero-simple reveal">
+                <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span class="breadcrumbs-sep" aria-hidden="true">/</span><span aria-current="page">Contacto</span></nav>
+                <h1 class="page-title" id="page-title">Cuéntanos tu <span class="mark">proyecto</span></h1>
+                <p class="page-lead">Responde unas preguntas rápidas (menos de 2 minutos) y te enviamos una propuesta
+                    con presupuesto, sin compromiso.</p>
+            </div>
+        </section>
+
+        <section class="contact-section" aria-label="Formulario de presupuesto">
+            <div class="main-container contact-grid">
+                <div class="card form-card">
+                    <form id="quote-form" novalidate data-recipient="bstudio@gmail.com" data-endpoint="">
+                        <fieldset class="form-step">
+                            <legend><span class="form-step-num">01</span>¿Qué necesitas?</legend>
+                            <div class="chips">
+                                <label class="chip"><input type="radio" name="servicio" value="web" data-label="Página web"
+                                        aria-describedby="servicio-error" required /><span>Página web</span></label>
+                                <label class="chip"><input type="radio" name="servicio" value="tienda" data-label="Tienda online"
+                                        aria-describedby="servicio-error" required /><span>Tienda online</span></label>
+                                <label class="chip"><input type="radio" name="servicio" value="software" data-label="Software a medida"
+                                        aria-describedby="servicio-error" required /><span>Software a medida</span></label>
+                                <label class="chip"><input type="radio" name="servicio" value="diseno" data-label="Diseño UX/UI"
+                                        aria-describedby="servicio-error" required /><span>Diseño UX/UI</span></label>
+                                <label class="chip"><input type="radio" name="servicio" value="nose" data-label="Aún no lo sé"
+                                        aria-describedby="servicio-error" required /><span>Aún no lo sé</span></label>
+                            </div>
+                            <span class="field-error" id="servicio-error" data-error-for="servicio" aria-live="polite"></span>
+                        </fieldset>
+
+                        <fieldset class="form-step">
+                            <legend><span class="form-step-num">02</span>¿En qué punto estás? <span
+                                    class="optional">(opcional)</span></legend>
+                            <div class="chips">
+                                <label class="chip"><input type="radio" name="etapa" value="cero" data-label="Empiezo desde cero"
+                                        aria-describedby="etapa-error" /><span>Empiezo desde cero</span></label>
+                                <label class="chip"><input type="radio" name="etapa" value="mejorar" data-label="Quiero mejorar lo que ya tengo"
+                                        aria-describedby="etapa-error" /><span>Quiero mejorar lo que ya tengo</span></label>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="form-step">
+                            <legend><span class="form-step-num">03</span>Tus datos</legend>
+                            <div class="field-grid">
+                                <div class="field">
+                                    <label for="nombre">Nombre</label>
+                                    <input id="nombre" name="nombre" type="text" autocomplete="name" required
+                                        aria-describedby="nombre-error" />
+                                    <span class="field-error" id="nombre-error" data-error-for="nombre"
+                                        aria-live="polite"></span>
+                                </div>
+                                <div class="field">
+                                    <label for="email">Correo electrónico</label>
+                                    <input id="email" name="email" type="email" autocomplete="email" required
+                                        aria-describedby="email-error" />
+                                    <span class="field-error" id="email-error" data-error-for="email"
+                                        aria-live="polite"></span>
+                                </div>
+                                <div class="field">
+                                    <label for="telefono">Teléfono o WhatsApp <span
+                                            class="optional">(opcional)</span></label>
+                                    <input id="telefono" name="telefono" type="tel" autocomplete="tel" />
+                                </div>
+                                <div class="field">
+                                    <label for="empresa">Empresa <span class="optional">(opcional)</span></label>
+                                    <input id="empresa" name="empresa" type="text" autocomplete="organization" />
+                                </div>
+                                <div class="field">
+                                    <label for="plazo">¿Cuándo te gustaría tenerlo? <span
+                                            class="optional">(opcional)</span></label>
+                                    <select id="plazo" name="plazo">
+                                        <option value="">Selecciona una opción</option>
+                                        <option value="pronto">Lo antes posible</option>
+                                        <option value="1-3-meses">En 1 a 3 meses</option>
+                                        <option value="sin-prisa">Sin prisa, estoy explorando</option>
+                                    </select>
+                                </div>
+                                <div class="field field-full">
+                                    <label for="mensaje">Cuéntanos tu idea <span class="optional">(opcional)</span></label>
+                                    <textarea id="mensaje" name="mensaje"
+                                        placeholder="Por ejemplo: tengo una tienda de ropa y quiero vender en línea con envíos a todo el país."></textarea>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <label class="consent">
+                            <input type="checkbox" name="privacidad" required aria-describedby="privacidad-error" />
+                            <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de
+                                    privacidad</a>.</span>
+                        </label>
+                        <span class="field-error" id="privacidad-error" data-error-for="privacidad"
+                            aria-live="polite"></span>
+
+                        <div class="form-submit">
+                            <button type="submit" class="primary-link">
+                                <span>Enviar solicitud</span>
+                                <img src="assets/icons/arrow-up-right.svg" alt="" class="link-icon" />
+                            </button>
+                            <p class="form-note">Sin compromiso. Te respondemos en menos de 24 horas.</p>
+                        </div>
+                    </form>
+
+                    <div class="form-success" id="quote-success" tabindex="-1" hidden>
+                        <div class="form-success-icon" aria-hidden="true">✓</div>
+                        <h2>¡Gracias! Ya casi está</h2>
+                        <p data-success-email>Hemos abierto tu aplicación de correo con la solicitud ya redactada.
+                            Solo tienes que pulsar <strong>Enviar</strong>. Si no se ha abierto, escríbenos a <a
+                                href="mailto:bstudio@gmail.com">bstudio@gmail.com</a>.</p>
+                        <p data-success-sent hidden>Hemos recibido tu solicitud. Te respondemos en menos de 24 horas.</p>
+                        <a href="index.html" class="text-link">Volver al inicio <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+
+                <aside class="contact-aside">
+                    <div class="card aside-card">
+                        <h2>¿Qué pasa después?</h2>
+                        <ol class="next-steps">
+                            <li><span><strong>Revisamos tu solicitud</strong>Leemos tu proyecto con atención.</span></li>
+                            <li><span><strong>Te respondemos en menos de 24 h</strong>Con preguntas o una primera
+                                    propuesta.</span></li>
+                            <li><span><strong>Hablamos y te enviamos el presupuesto</strong>Claro, detallado y sin
+                                    compromiso.</span></li>
+                        </ol>
+                    </div>
+                    <div class="card aside-card aside-dark">
+                        <h2>¿Prefieres escribirnos directamente?</h2>
+                        <p>Envíanos un correo con tu idea y te respondemos igual de rápido.</p>
+                        <a href="mailto:bstudio@gmail.com" class="aside-mail">bstudio@gmail.com <span
+                                aria-hidden="true">↗</span></a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- layout:footer (se sincroniza con scripts/sincronizar-layout.py) -->
+    <footer class="site-footer">
+        <div class="main-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo-mark" aria-hidden="true">B</span>
+                        <span>Bstudio</span>
+                    </a>
+                    <p>Páginas web, tiendas online y software a medida para negocios que quieren vender más y
+                        trabajar mejor.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram de Bstudio"><img
+                                src="assets/icons/social/instagram.svg" alt="" loading="lazy" /></a>
+                        <a href="#" aria-label="Facebook de Bstudio"><img src="assets/icons/social/facebook.svg"
+                                alt="" loading="lazy" /></a>
+                        <a href="#" aria-label="LinkedIn de Bstudio"><img
+                                src="assets/icons/social/linkedin.svg" alt="" loading="lazy" /></a>
+                    </div>
+                </div>
+                <nav class="footer-nav" aria-label="Páginas del sitio">
+                    <p class="footer-label">Bstudio</p>
+                    <a href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios</a>
+                    <a href="como-trabajamos.html">Cómo trabajamos</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </nav>
+                <nav class="footer-nav" aria-label="Servicios">
+                    <p class="footer-label">Servicios</p>
+                    <a href="paginas-web.html">Páginas web</a>
+                    <a href="tiendas-online.html">Tiendas online</a>
+                    <a href="software-a-medida.html">Software a medida</a>
+                    <a href="diseno-ux-ui.html">Diseño UX/UI</a>
+                </nav>
+                <div class="footer-contact">
+                    <p class="footer-label">Contacto</p>
+                    <a href="mailto:bstudio@gmail.com" class="footer-mail">
+                        <span>bstudio@gmail.com</span>
+                        <img src="assets/icons/arrow-up-right.svg" alt="" loading="lazy" />
+                    </a>
+                    <p class="footer-note">Presupuesto sin compromiso en menos de 24 horas.</p>
+                    <a href="contacto.html" class="footer-quote">Pedir presupuesto <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="footer-year">2026</span> Bstudio. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="privacidad.html" class="footer-legal-link">Política de privacidad</a>
+                    <a href="#" class="footer-top-link">
+                        <span>Volver arriba</span>
+                        <span class="footer-top-icon" aria-hidden="true">↑</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- /layout:footer -->
+</body>
+
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Deja atrás las hojas de cálculo, los papeles y las tareas repetitivas. Creamos sistemas de gestión, portales de clientes y herramientas internas hechas para tu forma de trabajar." />
+    <meta name="theme-color" content="#0a1222" />
+    <title>Software a medida | Bstudio</title>
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+    <link rel="preload" href="assets/fonts/sora-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="js/vendor/lottie-svg.min.js" defer></script>
+    <script src="js/navbar.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body data-page="servicios">
+    <!-- layout:header (se sincroniza con scripts/sincronizar-layout.py) -->
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo" aria-label="Bstudio, ir al inicio">
+                <span class="logo-mark" aria-hidden="true">B</span>
+                <span>Bstudio</span>
+            </a>
+
+            <button class="navbar-toggle" id="navbar-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="navbar-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navbar-menu" id="navbar-menu" aria-label="Navegación principal">
+                <div class="navbar-links">
+                    <span class="navbar-indicator" aria-hidden="true"></span>
+                    <a href="index.html" class="navbar-link" data-nav="inicio"><span>Inicio</span></a>
+                    <a href="servicios.html" class="navbar-link" data-nav="servicios"><span>Servicios</span></a>
+                    <a href="como-trabajamos.html" class="navbar-link" data-nav="proceso"><span>Cómo trabajamos</span></a>
+                    <a href="nosotros.html" class="navbar-link" data-nav="nosotros"><span>Nosotros</span></a>
+                </div>
+                <a href="contacto.html" class="navbar-cta">
+                    <span>Pedir presupuesto</span>
+                    <span class="navbar-cta-icon" aria-hidden="true"><img src="assets/icons/arrow-up-right.svg"
+                            alt="" /></span>
+                </a>
+            </nav>
+
+            <span class="navbar-progress" aria-hidden="true"></span>
+        </div>
+    </header>
+    <!-- /layout:header -->
+
+    <main class="page-main" id="contenido">
+        <section class="page-hero" aria-labelledby="page-title">
+            <div class="main-container page-hero-grid">
+                <div class="page-hero-content reveal">
+                    <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span class="breadcrumbs-sep" aria-hidden="true">/</span><a href="servicios.html">Servicios</a><span class="breadcrumbs-sep" aria-hidden="true">/</span><span aria-current="page">Software a medida</span></nav>
+                    <h1 class="page-title" id="page-title">Software a medida que <span class="mark">ordena tu negocio</span></h1>
+                    <p class="page-lead">Deja atrás las hojas de cálculo, los papeles y las tareas repetitivas. Creamos sistemas de gestión, portales de clientes y herramientas internas hechas para tu forma de trabajar.</p>
+                    <div class="page-actions">
+                        <a href="contacto.html?servicio=software" class="primary-link">
+                            <span>Pedir presupuesto</span>
+                            <img src="assets/icons/arrow-up-right.svg" alt="" class="link-icon" />
+                        </a>
+                        <a href="#incluye" class="text-link">Ver qué incluye <span aria-hidden="true">↓</span></a>
+                    </div>
+                    <ul class="assurances">
+                            <li>Respuesta en menos de 24 h</li>
+                            <li>Presupuesto sin compromiso</li>
+                            <li>Sin tecnicismos</li>
+                        </ul>
+                </div>
+                <div class="visual-column">
+                    <div class="lottie-visual" data-lottie="assets/lottie/feature-software.json" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" aria-labelledby="need-title">
+            <div class="main-container">
+                <div class="section-header reveal">
+                    <h2 class="section-title" id="need-title">¿Te suena alguna de estas situaciones?</h2>
+                    <p class="section-lead">Si te identificas con alguna, este servicio es para ti.</p>
+                </div>
+                <div class="need-grid stagger">
+                    <article class="card need-card reveal">
+                        <p class="need-problem">Mi equipo pierde horas pasando datos de un sitio a otro.</p>
+                        <p class="need-solution"><strong>Lo resolvemos:</strong> automatizamos esas tareas para que tu equipo se dedique a lo importante.</p>
+                    </article>
+                    <article class="card need-card reveal">
+                        <p class="need-problem">Tengo la información repartida en hojas de cálculo y correos.</p>
+                        <p class="need-solution"><strong>Lo resolvemos:</strong> la reunimos en un único sistema, ordenado y accesible para quien la necesite.</p>
+                    </article>
+                    <article class="card need-card reveal">
+                        <p class="need-problem">Ningún programa del mercado se adapta a cómo trabajamos.</p>
+                        <p class="need-solution"><strong>Lo resolvemos:</strong> construimos el software alrededor de tus procesos, no al revés.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section feature-section-dark" id="incluye" aria-labelledby="incluye-title">
+            <div class="main-container">
+                <div class="feature-content reveal">
+                    <div class="section-header">
+                        <h2 class="section-title" id="incluye-title">Lo que podemos construir para tu empresa</h2>
+                        <p class="section-lead">Herramientas a la medida de tus procesos, que crecen contigo.</p>
+                    </div>
+                    <ol class="feature-list feature-list-3">
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">01</span>
+                                <h3 class="feature-title">Sistemas de gestión</h3>
+                                <p class="feature-desc">Clientes, ventas, inventario o reservas en un solo lugar.</p>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">02</span>
+                                <h3 class="feature-title">Paneles con tus cifras</h3>
+                                <p class="feature-desc">Indicadores en tiempo real para decidir con datos.</p>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">03</span>
+                                <h3 class="feature-title">Portales para clientes</h3>
+                                <p class="feature-desc">Que tus clientes consulten pedidos, documentos o citas por su cuenta.</p>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">04</span>
+                                <h3 class="feature-title">Automatización de tareas</h3>
+                                <p class="feature-desc">Informes, avisos y procesos que se hacen solos.</p>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">05</span>
+                                <h3 class="feature-title">Accesos y permisos</h3>
+                                <p class="feature-desc">Cada persona ve y hace solo lo que le corresponde.</p>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">06</span>
+                                <h3 class="feature-title">Integraciones</h3>
+                                <p class="feature-desc">Conectado con tus herramientas: facturación, CRM, pagos o correo.</p>
+                            </li>
+                    </ol>
+                    <div class="section-footer">
+                        <a href="contacto.html?servicio=software" class="feature-cta">
+                            <span>Quiero esto para mi negocio</span>
+                            <span class="feature-cta-icon" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" aria-labelledby="steps-title">
+            <div class="main-container">
+                <div class="section-header reveal">
+                    <h2 class="section-title" id="steps-title">Cómo lo hacemos</h2>
+                    <p class="section-lead">Un proceso claro, con avances que puedes ver en cada etapa.</p>
+                </div>
+                <ol class="steps stagger">
+                    <li class="reveal">
+                        <h3>Entendemos tus procesos</h3>
+                        <p>Analizamos cómo trabajáis hoy y dónde se pierde tiempo.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Diseñamos la solución</h3>
+                        <p>Un prototipo navegable para validar antes de programar.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Desarrollamos por etapas</h3>
+                        <p>Entregas parciales que puedes usar y revisar pronto.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Implantamos y damos soporte</h3>
+                        <p>Formamos a tu equipo y seguimos mejorando el sistema.</p>
+                    </li>
+                </ol>
+                <div class="section-footer reveal">
+                    <a href="como-trabajamos.html" class="text-link">Ver nuestro proceso completo <span
+                            aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section page-section-alt" id="faq" aria-labelledby="faq-title">
+            <div class="main-container faq-layout">
+                <div class="faq-intro reveal">
+                    <h2 class="section-title" id="faq-title">Preguntas frecuentes</h2>
+                    <p>Si tienes otra duda, escríbenos: te respondemos en menos de 24 horas.</p>
+                    <a href="contacto.html" class="text-link">Hacer otra pregunta <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="faq-list reveal">
+                        <details class="faq-item">
+                            <summary>¿Por qué a medida y no un programa ya hecho?</summary>
+                            <div class="faq-answer">
+                                <p>Un programa genérico te obliga a adaptarte a él. Uno a medida se adapta a tu negocio, crece contigo y evita pagar por funciones que no usas.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>¿Es una gran inversión?</summary>
+                            <div class="faq-answer">
+                                <p>Depende del alcance. Empezamos por lo que más valor aporta y lo ampliamos por etapas, así la inversión se ajusta a tus prioridades.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>¿Se puede conectar con lo que ya usamos?</summary>
+                            <div class="faq-answer">
+                                <p>Sí. Integramos el sistema con tus herramientas actuales para que la información fluya sin copiar y pegar.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>¿Qué pasa cuando el sistema ya está en marcha?</summary>
+                            <div class="faq-answer">
+                                <p>Seguimos a tu lado con soporte, mantenimiento y mejoras a medida que tu empresa crece.</p>
+                            </div>
+                        </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" aria-labelledby="related-title">
+            <div class="main-container">
+                <div class="section-header reveal">
+                    <h2 class="section-title" id="related-title">Combínalo con otros servicios</h2>
+                    <p class="section-lead">Muchos proyectos crecen juntando varias piezas. Con un solo equipo, todo
+                        encaja.</p>
+                </div>
+                <div class="related-grid stagger">
+                    <a href="paginas-web.html" class="card related-card reveal">
+                        <h3>Páginas web</h3>
+                        <p>Tu escaparate profesional en internet, preparado para Google y para convertir visitas en clientes.</p>
+                        <span class="card-link">Ver servicio <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a href="tiendas-online.html" class="card related-card reveal">
+                        <h3>Tiendas online</h3>
+                        <p>Vende tus productos día y noche con pagos seguros y una gestión sencilla.</p>
+                        <span class="card-link">Ver servicio <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a href="diseno-ux-ui.html" class="card related-card reveal">
+                        <h3>Diseño UX/UI</h3>
+                        <p>Experiencias fáciles de usar e interfaces que inspiran confianza.</p>
+                        <span class="card-link">Ver servicio <span aria-hidden="true">→</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" aria-labelledby="cta-title">
+            <div class="main-container">
+                <div class="cta-card reveal">
+                    <div class="cta-content">
+                        <h2 class="cta-title" id="cta-title">¿Qué parte de tu negocio quieres automatizar?</h2>
+                        <p class="cta-text">Cuéntanos cómo trabajáis hoy y te proponemos la solución que más tiempo te ahorre, sin compromiso.</p>
+                        <div class="cta-actions">
+                            <a href="contacto.html?servicio=software" class="primary-link">
+                                <span>Solicitar presupuesto</span>
+                                <img src="assets/icons/arrow-up-right.svg" alt="" class="link-icon" />
+                            </a>
+                            <a href="mailto:bstudio@gmail.com" class="cta-mail">bstudio@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- layout:footer (se sincroniza con scripts/sincronizar-layout.py) -->
+    <footer class="site-footer">
+        <div class="main-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo-mark" aria-hidden="true">B</span>
+                        <span>Bstudio</span>
+                    </a>
+                    <p>Páginas web, tiendas online y software a medida para negocios que quieren vender más y
+                        trabajar mejor.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram de Bstudio"><img
+                                src="assets/icons/social/instagram.svg" alt="" loading="lazy" /></a>
+                        <a href="#" aria-label="Facebook de Bstudio"><img src="assets/icons/social/facebook.svg"
+                                alt="" loading="lazy" /></a>
+                        <a href="#" aria-label="LinkedIn de Bstudio"><img
+                                src="assets/icons/social/linkedin.svg" alt="" loading="lazy" /></a>
+                    </div>
+                </div>
+                <nav class="footer-nav" aria-label="Páginas del sitio">
+                    <p class="footer-label">Bstudio</p>
+                    <a href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios</a>
+                    <a href="como-trabajamos.html">Cómo trabajamos</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </nav>
+                <nav class="footer-nav" aria-label="Servicios">
+                    <p class="footer-label">Servicios</p>
+                    <a href="paginas-web.html">Páginas web</a>
+                    <a href="tiendas-online.html">Tiendas online</a>
+                    <a href="software-a-medida.html">Software a medida</a>
+                    <a href="diseno-ux-ui.html">Diseño UX/UI</a>
+                </nav>
+                <div class="footer-contact">
+                    <p class="footer-label">Contacto</p>
+                    <a href="mailto:bstudio@gmail.com" class="footer-mail">
+                        <span>bstudio@gmail.com</span>
+                        <img src="assets/icons/arrow-up-right.svg" alt="" loading="lazy" />
+                    </a>
+                    <p class="footer-note">Presupuesto sin compromiso en menos de 24 horas.</p>
+                    <a href="contacto.html" class="footer-quote">Pedir presupuesto <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="footer-year">2026</span> Bstudio. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="privacidad.html" class="footer-legal-link">Política de privacidad</a>
+                    <a href="#" class="footer-top-link">
+                        <span>Volver arriba</span>
+                        <span class="footer-top-icon" aria-hidden="true">↑</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- /layout:footer -->
+</body>
+
+</html>

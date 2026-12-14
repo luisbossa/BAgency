@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Una web bonita no basta: tiene que ser fácil de usar. Diseñamos experiencias (UX) e interfaces (UI) que guían a tus clientes hasta la compra o el contacto, y hacen que tu marca inspire confianza." />
+    <meta name="theme-color" content="#0a1222" />
+    <title>Diseño UX/UI | Bstudio</title>
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+    <link rel="preload" href="assets/fonts/sora-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="js/vendor/lottie-svg.min.js" defer></script>
+    <script src="js/navbar.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body data-page="servicios">
+    <!-- layout:header (se sincroniza con scripts/sincronizar-layout.py) -->
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo" aria-label="Bstudio, ir al inicio">
+                <span class="logo-mark" aria-hidden="true">B</span>
+                <span>Bstudio</span>
+            </a>
+
+            <button class="navbar-toggle" id="navbar-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="navbar-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navbar-menu" id="navbar-menu" aria-label="Navegación principal">
+                <div class="navbar-links">
+                    <span class="navbar-indicator" aria-hidden="true"></span>
+                    <a href="index.html" class="navbar-link" data-nav="inicio"><span>Inicio</span></a>
+                    <a href="servicios.html" class="navbar-link" data-nav="servicios"><span>Servicios</span></a>
+                    <a href="como-trabajamos.html" class="navbar-link" data-nav="proceso"><span>Cómo trabajamos</span></a>
+                    <a href="nosotros.html" class="navbar-link" data-nav="nosotros"><span>Nosotros</span></a>
+                </div>
+                <a href="contacto.html" class="navbar-cta">
+                    <span>Pedir presupuesto</span>
+                    <span class="navbar-cta-icon" aria-hidden="true"><img src="assets/icons/arrow-up-right.svg"
+                            alt="" /></span>
+                </a>
+            </nav>
+
+            <span class="navbar-progress" aria-hidden="true"></span>
+        </div>
+    </header>
+    <!-- /layout:header -->
+
+    <main class="page-main" id="contenido">
+        <section class="page-hero" aria-labelledby="page-title">
+            <div class="main-container page-hero-grid">
+                <div class="page-hero-content reveal">
+                    <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span class="breadcrumbs-sep" aria-hidden="true">/</span><a href="servicios.html">Servicios</a><span class="breadcrumbs-sep" aria-hidden="true">/</span><span aria-current="page">Diseño UX/UI</span></nav>
+                    <h1 class="page-title" id="page-title">Diseño que hace que tus clientes <span class="mark">compren</span></h1>
+                    <p class="page-lead">Una web bonita no basta: tiene que ser fácil de usar. Diseñamos experiencias (UX) e interfaces (UI) que guían a tus clientes hasta la compra o el contacto, y hacen que tu marca inspire confianza.</p>
+                    <div class="page-actions">
+                        <a href="contacto.html?servicio=diseno" class="primary-link">
+                            <span>Pedir presupuesto</span>
+                            <img src="assets/icons/arrow-up-right.svg" alt="" class="link-icon" />
+                        </a>
+                        <a href="#incluye" class="text-link">Ver qué incluye <span aria-hidden="true">↓</span></a>
+                    </div>
+                    <ul class="assurances">
+                            <li>Respuesta en menos de 24 h</li>
+                            <li>Presupuesto sin compromiso</li>
+                            <li>Sin tecnicismos</li>
+                        </ul>
+                </div>
+                <div class="visual-column">
+                    <div class="lottie-visual" data-lottie="assets/lottie/feature-support.json" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" aria-labelledby="need-title">
+            <div class="main-container">
+                <div class="section-header reveal">
+                    <h2 class="section-title" id="need-title">¿Te suena alguna de estas situaciones?</h2>
+                    <p class="section-lead">Si te identificas con alguna, este servicio es para ti.</p>
+                </div>
+                <div class="need-grid stagger">
+                    <article class="card need-card reveal">
+                        <p class="need-problem">Recibo visitas, pero casi nadie me contacta o compra.</p>
+                        <p class="need-solution"><strong>Lo resolvemos:</strong> detectamos dónde se pierden tus clientes y rediseñamos el camino hacia la compra.</p>
+                    </article>
+                    <article class="card need-card reveal">
+                        <p class="need-problem">Mi web o mi app se ven anticuadas frente a la competencia.</p>
+                        <p class="need-solution"><strong>Lo resolvemos:</strong> creamos una imagen moderna y coherente con tu marca que transmite profesionalidad.</p>
+                    </article>
+                    <article class="card need-card reveal">
+                        <p class="need-problem">Mis usuarios dicen que la aplicación es confusa.</p>
+                        <p class="need-solution"><strong>Lo resolvemos:</strong> simplificamos pantallas y recorridos para que todo se entienda a la primera.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section feature-section-dark" id="incluye" aria-labelledby="incluye-title">
+            <div class="main-container">
+                <div class="feature-content reveal">
+                    <div class="section-header">
+                        <h2 class="section-title" id="incluye-title">Cómo mejoramos tu experiencia y tu imagen</h2>
+                        <p class="section-lead">Diseño con un objetivo: que tus clientes den el siguiente paso.</p>
+                    </div>
+                    <ol class="feature-list feature-list-3">
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">01</span>
+                                <h3 class="feature-title">Estudio de tus clientes</h3>
+                                <p class="feature-desc">Entendemos qué buscan y qué les frena.</p>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">02</span>
+                                <h3 class="feature-title">Contenido bien ordenado</h3>
+                                <p class="feature-desc">Todo fácil de encontrar, sin rodeos.</p>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">03</span>
+                                <h3 class="feature-title">Caminos hacia la compra</h3>
+                                <p class="feature-desc">Recorridos claros hacia la venta o el contacto.</p>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">04</span>
+                                <h3 class="feature-title">Diseño de interfaces</h3>
+                                <p class="feature-desc">Pantallas modernas, alineadas con tu marca.</p>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">05</span>
+                                <h3 class="feature-title">Prototipos navegables</h3>
+                                <p class="feature-desc">Lo pruebas antes de programar una sola línea.</p>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-num" aria-hidden="true">06</span>
+                                <h3 class="feature-title">Guía de estilo</h3>
+                                <p class="feature-desc">Componentes y reglas para crecer sin perder coherencia.</p>
+                            </li>
+                    </ol>
+                    <div class="section-footer">
+                        <a href="contacto.html?servicio=diseno" class="feature-cta">
+                            <span>Quiero esto para mi negocio</span>
+                            <span class="feature-cta-icon" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" aria-labelledby="steps-title">
+            <div class="main-container">
+                <div class="section-header reveal">
+                    <h2 class="section-title" id="steps-title">Cómo lo hacemos</h2>
+                    <p class="section-lead">Un proceso claro, con avances que puedes ver en cada etapa.</p>
+                </div>
+                <ol class="steps stagger">
+                    <li class="reveal">
+                        <h3>Investigamos</h3>
+                        <p>Hablamos con tu equipo y analizamos a tus usuarios.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Ordenamos y bocetamos</h3>
+                        <p>Estructura y recorridos antes de pensar en colores.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Diseñamos la interfaz</h3>
+                        <p>Pantallas finales y un prototipo navegable.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Validamos y entregamos</h3>
+                        <p>Probamos con usuarios y te lo entregamos listo para desarrollar.</p>
+                    </li>
+                </ol>
+                <div class="section-footer reveal">
+                    <a href="como-trabajamos.html" class="text-link">Ver nuestro proceso completo <span
+                            aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section page-section-alt" id="faq" aria-labelledby="faq-title">
+            <div class="main-container faq-layout">
+                <div class="faq-intro reveal">
+                    <h2 class="section-title" id="faq-title">Preguntas frecuentes</h2>
+                    <p>Si tienes otra duda, escríbenos: te respondemos en menos de 24 horas.</p>
+                    <a href="contacto.html" class="text-link">Hacer otra pregunta <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="faq-list reveal">
+                        <details class="faq-item">
+                            <summary>¿Qué diferencia hay entre UX y UI?</summary>
+                            <div class="faq-answer">
+                                <p>UX (experiencia de usuario) es que todo sea fácil y lógico de usar. UI (interfaz) es cómo se ve: colores, tipografía y botones. Trabajamos ambas a la vez.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>¿Podéis diseñar y que otro equipo lo programe?</summary>
+                            <div class="faq-answer">
+                                <p>Sí. Te entregamos los diseños y la guía de estilo listos para que cualquier equipo los implemente. Si lo prefieres, también lo programamos nosotros.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>¿Hacéis rediseños de webs o apps existentes?</summary>
+                            <div class="faq-answer">
+                                <p>Sí, es uno de los trabajos más habituales: partimos de lo que tienes, detectamos qué falla y lo mejoramos.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>¿Cómo sé si el nuevo diseño funciona mejor?</summary>
+                            <div class="faq-answer">
+                                <p>Lo validamos con usuarios reales antes de darlo por terminado y, una vez publicado, revisamos los datos para seguir mejorando.</p>
+                            </div>
+                        </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" aria-labelledby="related-title">
+            <div class="main-container">
+                <div class="section-header reveal">
+                    <h2 class="section-title" id="related-title">Combínalo con otros servicios</h2>
+                    <p class="section-lead">Muchos proyectos crecen juntando varias piezas. Con un solo equipo, todo
+                        encaja.</p>
+                </div>
+                <div class="related-grid stagger">
+                    <a href="paginas-web.html" class="card related-card reveal">
+                        <h3>Páginas web</h3>
+                        <p>Tu escaparate profesional en internet, preparado para Google y para convertir visitas en clientes.</p>
+                        <span class="card-link">Ver servicio <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a href="tiendas-online.html" class="card related-card reveal">
+                        <h3>Tiendas online</h3>
+                        <p>Vende tus productos día y noche con pagos seguros y una gestión sencilla.</p>
+                        <span class="card-link">Ver servicio <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a href="software-a-medida.html" class="card related-card reveal">
+                        <h3>Software a medida</h3>
+                        <p>Sistemas de gestión y herramientas internas que automatizan tu operación.</p>
+                        <span class="card-link">Ver servicio <span aria-hidden="true">→</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" aria-labelledby="cta-title">
+            <div class="main-container">
+                <div class="cta-card reveal">
+                    <div class="cta-content">
+                        <h2 class="cta-title" id="cta-title">¿Tu web podría vender más? Vamos a averiguarlo.</h2>
+                        <p class="cta-text">Cuéntanos qué te gustaría mejorar y te respondemos en menos de 24 horas con una propuesta sin compromiso.</p>
+                        <div class="cta-actions">
+                            <a href="contacto.html?servicio=diseno" class="primary-link">
+                                <span>Solicitar presupuesto</span>
+                                <img src="assets/icons/arrow-up-right.svg" alt="" class="link-icon" />
+                            </a>
+                            <a href="mailto:bstudio@gmail.com" class="cta-mail">bstudio@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- layout:footer (se sincroniza con scripts/sincronizar-layout.py) -->
+    <footer class="site-footer">
+        <div class="main-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo-mark" aria-hidden="true">B</span>
+                        <span>Bstudio</span>
+                    </a>
+                    <p>Páginas web, tiendas online y software a medida para negocios que quieren vender más y
+                        trabajar mejor.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram de Bstudio"><img
+                                src="assets/icons/social/instagram.svg" alt="" loading="lazy" /></a>
+                        <a href="#" aria-label="Facebook de Bstudio"><img src="assets/icons/social/facebook.svg"
+                                alt="" loading="lazy" /></a>
+                        <a href="#" aria-label="LinkedIn de Bstudio"><img
+                                src="assets/icons/social/linkedin.svg" alt="" loading="lazy" /></a>
+                    </div>
+                </div>
+                <nav class="footer-nav" aria-label="Páginas del sitio">
+                    <p class="footer-label">Bstudio</p>
+                    <a href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios</a>
+                    <a href="como-trabajamos.html">Cómo trabajamos</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </nav>
+                <nav class="footer-nav" aria-label="Servicios">
+                    <p class="footer-label">Servicios</p>
+                    <a href="paginas-web.html">Páginas web</a>
+                    <a href="tiendas-online.html">Tiendas online</a>
+                    <a href="software-a-medida.html">Software a medida</a>
+                    <a href="diseno-ux-ui.html">Diseño UX/UI</a>
+                </nav>
+                <div class="footer-contact">
+                    <p class="footer-label">Contacto</p>
+                    <a href="mailto:bstudio@gmail.com" class="footer-mail">
+                        <span>bstudio@gmail.com</span>
+                        <img src="assets/icons/arrow-up-right.svg" alt="" loading="lazy" />
+                    </a>
+                    <p class="footer-note">Presupuesto sin compromiso en menos de 24 horas.</p>
+                    <a href="contacto.html" class="footer-quote">Pedir presupuesto <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="footer-year">2026</span> Bstudio. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="privacidad.html" class="footer-legal-link">Política de privacidad</a>
+                    <a href="#" class="footer-top-link">
+                        <span>Volver arriba</span>
+                        <span class="footer-top-icon" aria-hidden="true">↑</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- /layout:footer -->
+</body>
+
+</html>

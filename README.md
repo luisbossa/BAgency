@@ -1,6 +1,6 @@
 # Bstudio — Sitio web de la agencia
 
-Landing page de **Bstudio**, estudio que diseña y desarrolla páginas web, tiendas online y software a medida. Los textos están pensados para vender: lenguaje sencillo para clientes sin conocimientos técnicos y detalles concretos para empresas.
+Sitio web de **Bstudio**, estudio que diseña y desarrolla páginas web, tiendas online y software a medida. Los textos están pensados para vender: lenguaje sencillo para clientes sin conocimientos técnicos y detalles concretos para empresas.
 
 Es un sitio estático hecho con HTML, CSS y JavaScript, sin frameworks ni proceso de compilación. Las ilustraciones animadas usan [Lottie](https://airbnb.io/lottie/) con el renderizador SVG.
 
@@ -8,7 +8,7 @@ Es un sitio estático hecho con HTML, CSS y JavaScript, sin frameworks ni proces
 
 ## Cómo ejecutarlo
 
-Las animaciones Lottie se cargan por `fetch`, así que **la página tiene que servirse desde un servidor local**. Si abres `index.html` con doble clic (`file://`), las animaciones no aparecen.
+Las animaciones Lottie se cargan por `fetch`, así que **el sitio tiene que servirse desde un servidor local**. Si abres un `.html` con doble clic (`file://`), las animaciones no aparecen.
 
 Usa cualquiera de estas opciones:
 
@@ -31,22 +31,37 @@ Después abre `http://localhost:5500` (o el puerto que indique la herramienta).
 
 ```
 agencia/
-├── index.html                 Página única con todas las secciones
+├── index.html                 Inicio (landing con la intro de vídeo)
+├── servicios.html             Los 4 servicios + guía "¿No sabes qué necesitas?"
+├── paginas-web.html           ┐
+├── tiendas-online.html        │ Una página por servicio: para quién es, qué
+├── software-a-medida.html     │ incluye, cómo lo hacemos, preguntas frecuentes,
+├── diseno-ux-ui.html          ┘ servicios relacionados y llamada a la acción
+├── como-trabajamos.html       Proceso detallado, compromisos y preguntas frecuentes
+├── nosotros.html              Equipo, valores y con quién trabajamos
+├── contacto.html              Formulario de presupuesto
+├── privacidad.html            Política de privacidad
+├── 404.html                   Página de error (configúrala en tu hosting)
 ├── favicon.ico
 ├── README.md
 │
 ├── css/
 │   ├── base.css               Fuentes, variables, reset, botones, animación .reveal
 │   ├── layout.css             Navbar, intro de vídeo + hero, footer
-│   └── sections.css           Cinta, Sobre nosotros, Servicios, detalle,
-│                              Proceso, Ventajas y Contacto
+│   ├── sections.css           Secciones de la portada (también reutilizadas
+│   │                          en las páginas interiores)
+│   └── pages.css              Componentes de las páginas interiores
 │
 ├── js/
 │   ├── vendor/
 │   │   └── lottie-svg.min.js  Librería Lottie (renderizador SVG)
 │   ├── intro.js               Animación de entrada del vídeo del hero
 │   ├── navbar.js              Menú móvil, estado al hacer scroll, enlace activo
-│   └── main.js                Reveal al hacer scroll, contadores y Lottie
+│   ├── main.js                Reveal al hacer scroll, contadores y Lottie
+│   └── contact.js             Formulario de presupuesto (solo en contacto.html)
+│
+├── scripts/
+│   └── sincronizar-layout.py  Copia header y footer de index.html al resto
 │
 ├── assets/
 │   ├── fonts/                 Sora, Inter y JetBrains Mono (woff2, latín)
@@ -62,16 +77,34 @@ agencia/
 
 ### Orden de carga
 
-Los cuatro scripts del `<head>` llevan `defer`, así que se ejecutan en este orden cuando el HTML ya está listo:
+Los scripts del `<head>` llevan `defer`, así que se ejecutan en orden cuando el HTML ya está listo:
 
-1. `vendor/lottie-svg.min.js`: tiene que cargarse antes que `main.js`.
-2. `intro.js`
+1. `vendor/lottie-svg.min.js`: solo en páginas con Lottie; tiene que ir antes que `main.js`.
+2. `intro.js`: solo en `index.html`.
 3. `navbar.js`
 4. `main.js`
+5. `contact.js`: solo en `contacto.html`.
 
 ---
 
-## Secciones de la página
+## Recorrido pensado para captar clientes
+
+Todas las páginas llevan al formulario de `contacto.html`, que es el objetivo del sitio:
+
+- **Botón fijo "Pedir presupuesto"** en la navbar de todas las páginas, y un bloque final de contacto en cada una.
+- **Servicio preseleccionado**: los botones de cada servicio enlazan a `contacto.html?servicio=web|tienda|software|diseno` (o `nose`), y el formulario llega con esa opción marcada.
+- **Páginas de servicio** con la estructura que responde a las dudas típicas: situaciones con las que el cliente se identifica, qué incluye, cómo lo hacemos, preguntas frecuentes y servicios relacionados.
+- **Guía "¿No sabes qué necesitas?"** en `servicios.html`: cada problema lleva al servicio que lo resuelve.
+- **Garantías junto a los botones** ("Respuesta en menos de 24 h", "Presupuesto sin compromiso", "Sin tecnicismos") y un "¿Qué pasa después?" en el formulario para quitar dudas antes de enviarlo.
+- **Migas de pan** en las páginas interiores y enlaces cruzados entre servicios.
+
+### Formulario de presupuesto
+
+`contacto.html` no necesita servidor. Al enviarlo, `js/contact.js` valida los campos y abre el correo del usuario con la solicitud ya redactada para `bstudio@gmail.com`.
+
+Para recibir las solicitudes sin que el usuario salga de la página, crea un formulario en un servicio como [Formspree](https://formspree.io) y pon su URL en el atributo `data-endpoint` del `<form id="quote-form">`. Si ese servicio falla, el script vuelve a abrir el correo para que la solicitud no se pierda. El destinatario se cambia en `data-recipient`.
+
+## Secciones de la portada
 
 | Sección              | Ancla           | Animación                                      |
 | -------------------- | --------------- | ---------------------------------------------- |
@@ -101,6 +134,8 @@ Anclas del detalle de servicios: `#web-title` (páginas web), `#tienda-title` (t
 
    Para el tamaño de icono pequeño, usa la clase `lottie-icon`.
 
+> `about.json` (sección de introducción) está editada: se quitaron los auriculares y la pantalla inclinada muestra la tienda online de un negocio ficticio ("nativa"). Esa imagen va incrustada en el JSON como WebP. Su fuente es `_archivo/lottie/about-mockup.html` (600 × 1096 px), que se renderiza y se deforma a la perspectiva de la página. El original está en `_archivo/lottie/about.original.json`.
+>
 > Las 5 animaciones `feature-*` están editadas: el logo de la barra del navegador simulado es el de Bstudio (vectorizado con la fuente Sora). En `feature-support` se añadió como capa nueva con fundido de entrada. Si se vuelven a exportar desde el archivo original, habrá que repetir ese cambio.
 
 No hace falta tocar el JavaScript: `main.js` detecta todos los `[data-lottie]`. Cada uno se descarga cuando está a menos de 400 px de la pantalla y se reproduce una vez al ser visible al 30 %.
@@ -151,7 +186,7 @@ Los colores que no dependen del CSS hay que cambiarlos aparte:
 
 - **Iconos SVG** (`assets/icons/`): azul `#4F84FF` / `#2F6BFF` escrito dentro de cada archivo.
 - **Animaciones Lottie** (`assets/lottie/`): los colores están dentro del JSON. Los tonos de marca están en azul eléctrico y los fondos oscuros en azul marino, conservando la luminosidad de cada tono original.
-- **`<meta name="theme-color">`** en `index.html`.
+- **`<meta name="theme-color">`** en cada página.
 - **Degradados de las tarjetas de Ventajas** (`.result-card` y `.result-inner` en `css/sections.css`).
 
 ### Cambiar el ancho y el espaciado
@@ -164,9 +199,18 @@ Todo sale de tres variables en `css/base.css`:
 | `--container-pad` | Margen lateral mínimo | 3rem → 4rem (≥1280); 2.25rem (≤991), 1.5rem (≤767), 1.25rem (≤479) |
 | `--section-space` | Espacio vertical entre secciones | 8rem; 6rem (≤991), 4.5rem (≤767) |
 
-### Añadir un enlace a la navbar
+### Cambiar la navbar o el footer
 
-Añade un `<a class="navbar-link" href="#id-seccion"><span>Texto</span></a>` dentro de `.navbar-links` (en `#navbar-menu`). El indicador blanco se desliza solo hasta el enlace activo y la línea inferior de la navbar muestra el progreso de lectura; ambos los controla `js/navbar.js`. El enlace se marca como activo solo cuando la sección con ese `id` pasa por la mitad de la pantalla.
+El header y el footer se repiten en todas las páginas. Para no editarlos diez veces:
+
+1. Haz el cambio **solo en `index.html`**, entre los comentarios `<!-- layout:header -->` / `<!-- /layout:header -->` o `<!-- layout:footer -->` / `<!-- /layout:footer -->`.
+2. Ejecuta `python scripts/sincronizar-layout.py` desde la raíz del proyecto.
+
+Cada enlace de la navbar tiene un `data-nav`, y cada página indica su sección con `data-page` en el `<body>` (`inicio`, `servicios`, `proceso` o `nosotros`). `js/navbar.js` marca como activo el enlace que coincide y desliza el indicador blanco hasta él. La navbar pasa a menú desplegable por debajo de 992 px.
+
+### Crear una página nueva
+
+Copia una página interior parecida (por ejemplo `nosotros.html`), cambia el `<title>`, la `<meta name="description">`, el `data-page` del `<body>` y el contenido de `<main>`. Las piezas disponibles están en `css/pages.css`: cabecera con migas (`.page-hero`), tarjetas de situación (`.need-card`), pasos (`.steps`), preguntas frecuentes (`.faq-item` con `<details>`), servicios relacionados (`.related-card`), línea de tiempo (`.timeline`) y valores (`.value-card`).
 
 ---
 
@@ -199,4 +243,7 @@ ffmpeg -ss 0.5 -i assets/video/hero.mp4 -frames:v 1 assets/video/hero-poster.web
 ## Pendiente
 
 - [ ] Poner las URLs reales de Instagram, Facebook y LinkedIn en el footer (ahora apuntan a `#`).
+- [ ] Conectar el formulario a un servicio de envío (`data-endpoint` en `contacto.html`).
+- [ ] Revisar las respuestas de las preguntas frecuentes y la política de privacidad con lo que realmente ofrece Bstudio (plazos, métodos de pago, soporte, trabajo a distancia, tratamiento de datos).
+- [ ] Configurar `404.html` como página de error en el hosting.
 - [ ] Decidir si se borra la carpeta `_archivo/`.

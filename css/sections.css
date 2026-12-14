@@ -72,6 +72,12 @@
   transition-delay: 0.24s;
 }
 
+/* Una vez aparecida, el hover responde al instante (sin el retraso escalonado) */
+.stagger > .reveal.is-revealed,
+.feature-content .feature-item.is-revealed {
+  transition-delay: 0s;
+}
+
 /* ---------- Cinta de servicios ---------- */
 
 .marquee {
@@ -392,7 +398,7 @@ html:not(.js) .mark,
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.05em;
-  transition: color 0.3s ease;
+  transition: color 0.35s var(--ease-out);
 }
 
 .feature-section-dark .feature-num {
@@ -483,12 +489,52 @@ html:not(.js) .mark,
   font-size: 1.1rem;
   transition:
     transform 0.4s var(--ease-out),
-    background-color 0.3s ease;
+    background-color 0.35s var(--ease-out);
 }
 
 .feature-cta:hover .feature-cta-icon {
   background: var(--color-primary-deep);
   transform: translateX(6px) rotate(-45deg);
+}
+
+/* CTA principal + enlace al detalle del servicio */
+.feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.25rem;
+}
+
+.feature-more {
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid currentColor;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.35s var(--ease-out);
+}
+
+.feature-section-dark .feature-more {
+  color: var(--color-light-text);
+}
+
+.feature-more:hover {
+  color: var(--color-primary);
+}
+
+.feature-section-dark .feature-more:hover {
+  color: var(--color-accent);
+}
+
+/* Variante de 3 columnas (páginas de servicio) */
+.feature-list-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.section-footer {
+  margin-top: 3.5rem;
+  text-align: center;
 }
 
 /* ---------- Proceso ---------- */
@@ -675,8 +721,8 @@ body.is-loaded .result-card.reveal {
   color: var(--color-white);
   font-weight: 500;
   transition:
-    border-color 0.25s ease,
-    color 0.25s ease;
+    border-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out);
 }
 
 .cta-mail:hover {
@@ -687,6 +733,10 @@ body.is-loaded .result-card.reveal {
 /* ---------- Responsive ---------- */
 
 @media screen and (max-width: 991px) {
+  .feature-list-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .intro-grid,
   .feature-grid {
     grid-template-columns: 1fr;
@@ -773,6 +823,10 @@ body.is-loaded .result-card.reveal {
 
   .feature-list {
     text-align: left;
+  }
+
+  .feature-actions {
+    justify-content: center;
   }
 
   .result-inner {

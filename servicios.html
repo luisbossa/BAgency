@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Páginas web, tiendas online, software a medida y diseño UX/UI para emprendedores, pymes y empresas. Descubre qué solución encaja con tu negocio." />
+    <meta name="theme-color" content="#0a1222" />
+    <title>Servicios | Bstudio: páginas web, tiendas online y software a medida</title>
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+    <link rel="preload" href="assets/fonts/sora-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="js/vendor/lottie-svg.min.js" defer></script>
+    <script src="js/navbar.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body data-page="servicios">
+    <!-- layout:header (se sincroniza con scripts/sincronizar-layout.py) -->
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo" aria-label="Bstudio, ir al inicio">
+                <span class="logo-mark" aria-hidden="true">B</span>
+                <span>Bstudio</span>
+            </a>
+
+            <button class="navbar-toggle" id="navbar-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+                aria-controls="navbar-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navbar-menu" id="navbar-menu" aria-label="Navegación principal">
+                <div class="navbar-links">
+                    <span class="navbar-indicator" aria-hidden="true"></span>
+                    <a href="index.html" class="navbar-link" data-nav="inicio"><span>Inicio</span></a>
+                    <a href="servicios.html" class="navbar-link" data-nav="servicios"><span>Servicios</span></a>
+                    <a href="como-trabajamos.html" class="navbar-link" data-nav="proceso"><span>Cómo trabajamos</span></a>
+                    <a href="nosotros.html" class="navbar-link" data-nav="nosotros"><span>Nosotros</span></a>
+                </div>
+                <a href="contacto.html" class="navbar-cta">
+                    <span>Pedir presupuesto</span>
+                    <span class="navbar-cta-icon" aria-hidden="true"><img src="assets/icons/arrow-up-right.svg"
+                            alt="" /></span>
+                </a>
+            </nav>
+
+            <span class="navbar-progress" aria-hidden="true"></span>
+        </div>
+    </header>
+    <!-- /layout:header -->
+
+    <main class="page-main" id="contenido">
+        <section class="page-hero" aria-labelledby="page-title">
+            <div class="main-container page-hero-simple page-hero-center reveal">
+                <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span class="breadcrumbs-sep" aria-hidden="true">/</span><span aria-current="page">Servicios</span></nav>
+                <h1 class="page-title" id="page-title">Soluciones digitales para <span class="mark">hacer crecer</span>
+                    tu negocio</h1>
+                <p class="page-lead">Desde tu primera página web hasta el software que organiza toda tu empresa.
+                    Elige por dónde empezar o deja que te orientemos.</p>
+                <div class="page-actions">
+                    <a href="contacto.html" class="primary-link">
+                        <span>Pedir presupuesto</span>
+                        <img src="assets/icons/arrow-up-right.svg" alt="" class="link-icon" />
+                    </a>
+                    <a href="#guia" class="text-link">¿No sabes cuál elegir? <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" aria-label="Nuestros servicios">
+            <div class="main-container">
+                <div class="service-overview stagger">
+                    <article class="card overview-card reveal">
+                        <div class="lottie-icon" data-lottie="assets/lottie/service-web.json" aria-hidden="true"></div>
+                        <h2>Páginas web</h2>
+                        <p>Tu escaparate profesional en internet, preparado para Google y para convertir visitas en clientes.</p>
+                        <p class="overview-for">Ideal para</p>
+                        <ul class="check-list"><li>Negocios que dan el salto a internet</li><li>Webs que necesitan una renovación</li><li>Profesionales y empresas de servicios</li></ul>
+                        <a href="paginas-web.html" class="card-link">Ver páginas web <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="card overview-card reveal">
+                        <div class="lottie-icon" data-lottie="assets/lottie/service-design.json" aria-hidden="true"></div>
+                        <h2>Tiendas online</h2>
+                        <p>Vende tus productos día y noche con pagos seguros y una gestión sencilla.</p>
+                        <p class="overview-for">Ideal para</p>
+                        <ul class="check-list"><li>Comercios que quieren vender en línea</li><li>Marcas que venden por redes o WhatsApp</li><li>Tiendas online que necesitan vender más</li></ul>
+                        <a href="tiendas-online.html" class="card-link">Ver tiendas online <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="card overview-card reveal">
+                        <div class="lottie-icon" data-lottie="assets/lottie/service-software.json" aria-hidden="true"></div>
+                        <h2>Software a medida</h2>
+                        <p>Sistemas de gestión y herramientas internas que automatizan tu operación.</p>
+                        <p class="overview-for">Ideal para</p>
+                        <ul class="check-list"><li>Empresas con procesos manuales</li><li>Equipos que viven en hojas de cálculo</li><li>Negocios que necesitan un portal para clientes</li></ul>
+                        <a href="software-a-medida.html" class="card-link">Ver software a medida <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="card overview-card reveal">
+                        <img src="assets/icons/process/design.svg" alt="" class="overview-icon" loading="lazy" />
+                        <h2>Diseño UX/UI</h2>
+                        <p>Experiencias fáciles de usar e interfaces que inspiran confianza.</p>
+                        <p class="overview-for">Ideal para</p>
+                        <ul class="check-list"><li>Webs con visitas pero pocas ventas</li><li>Apps o plataformas difíciles de usar</li><li>Marcas que quieren verse más profesionales</li></ul>
+                        <a href="diseno-ux-ui.html" class="card-link">Ver diseño ux/ui <span aria-hidden="true">→</span></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section feature-section-dark" id="guia" aria-labelledby="guia-title">
+            <div class="main-container">
+                <div class="section-header reveal">
+                    <h2 class="section-title" id="guia-title">¿No sabes qué necesitas?</h2>
+                    <p class="section-lead">Empieza por lo que te preocupa y te decimos qué solución encaja contigo.</p>
+                </div>
+                <ul class="guide-list reveal">
+                    <li>
+                        <a href="paginas-web.html">
+                            <span class="guide-need">Quiero que más clientes me encuentren en internet</span>
+                            <span class="guide-answer">Te recomendamos: <strong>Página web</strong></span>
+                            <span class="guide-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tiendas-online.html">
+                            <span class="guide-need">Quiero vender mis productos en internet</span>
+                            <span class="guide-answer">Te recomendamos: <strong>Tienda online</strong></span>
+                            <span class="guide-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="software-a-medida.html">
+                            <span class="guide-need">Pierdo demasiado tiempo en tareas manuales</span>
+                            <span class="guide-answer">Te recomendamos: <strong>Software a medida</strong></span>
+                            <span class="guide-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="diseno-ux-ui.html">
+                            <span class="guide-need">Tengo visitas, pero pocas ventas o contactos</span>
+                            <span class="guide-answer">Te recomendamos: <strong>Diseño UX/UI</strong></span>
+                            <span class="guide-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contacto.html?servicio=nose">
+                            <span class="guide-need">Todavía no lo tengo claro</span>
+                            <span class="guide-answer">Te recomendamos: <strong>Hablemos y te asesoramos</strong></span>
+                            <span class="guide-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cta-section" aria-labelledby="cta-title">
+            <div class="main-container">
+                <div class="cta-card reveal">
+                    <div class="cta-content">
+                        <h2 class="cta-title" id="cta-title">Cuéntanos tu idea y te decimos cómo hacerla realidad</h2>
+                        <p class="cta-text">Aunque todavía no la tengas del todo clara. Te respondemos en menos de 24 horas con una propuesta sin compromiso.</p>
+                        <div class="cta-actions">
+                            <a href="contacto.html" class="primary-link">
+                                <span>Solicitar presupuesto</span>
+                                <img src="assets/icons/arrow-up-right.svg" alt="" class="link-icon" />
+                            </a>
+                            <a href="mailto:bstudio@gmail.com" class="cta-mail">bstudio@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- layout:footer (se sincroniza con scripts/sincronizar-layout.py) -->
+    <footer class="site-footer">
+        <div class="main-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo-mark" aria-hidden="true">B</span>
+                        <span>Bstudio</span>
+                    </a>
+                    <p>Páginas web, tiendas online y software a medida para negocios que quieren vender más y
+                        trabajar mejor.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram de Bstudio"><img
+                                src="assets/icons/social/instagram.svg" alt="" loading="lazy" /></a>
+                        <a href="#" aria-label="Facebook de Bstudio"><img src="assets/icons/social/facebook.svg"
+                                alt="" loading="lazy" /></a>
+                        <a href="#" aria-label="LinkedIn de Bstudio"><img
+                                src="assets/icons/social/linkedin.svg" alt="" loading="lazy" /></a>
+                    </div>
+                </div>
+                <nav class="footer-nav" aria-label="Páginas del sitio">
+                    <p class="footer-label">Bstudio</p>
+                    <a href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios</a>
+                    <a href="como-trabajamos.html">Cómo trabajamos</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </nav>
+                <nav class="footer-nav" aria-label="Servicios">
+                    <p class="footer-label">Servicios</p>
+                    <a href="paginas-web.html">Páginas web</a>
+                    <a href="tiendas-online.html">Tiendas online</a>
+                    <a href="software-a-medida.html">Software a medida</a>
+                    <a href="diseno-ux-ui.html">Diseño UX/UI</a>
+                </nav>
+                <div class="footer-contact">
+                    <p class="footer-label">Contacto</p>
+                    <a href="mailto:bstudio@gmail.com" class="footer-mail">
+                        <span>bstudio@gmail.com</span>
+                        <img src="assets/icons/arrow-up-right.svg" alt="" loading="lazy" />
+                    </a>
+                    <p class="footer-note">Presupuesto sin compromiso en menos de 24 horas.</p>
+                    <a href="contacto.html" class="footer-quote">Pedir presupuesto <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="footer-year">2026</span> Bstudio. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="privacidad.html" class="footer-legal-link">Política de privacidad</a>
+                    <a href="#" class="footer-top-link">
+                        <span>Volver arriba</span>
+                        <span class="footer-top-icon" aria-hidden="true">↑</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- /layout:footer -->
+</body>
+
+</html>

@@ -37,8 +37,8 @@
     0 10px 30px rgba(var(--color-dark-rgb), 0.06);
   transition:
     min-height 0.4s var(--ease-out),
-    background-color 0.35s ease,
-    box-shadow 0.35s ease;
+    background-color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
 }
 
 .navbar.is-scrolled {
@@ -145,7 +145,7 @@
   padding: 0.65rem 1.15rem;
   border-radius: 12px;
   color: var(--color-muted);
-  transition: color 0.3s ease;
+  transition: color 0.35s var(--ease-out);
 }
 
 .navbar-link span {
@@ -173,7 +173,7 @@
   color: var(--color-white);
   transition:
     transform 0.3s var(--ease-out),
-    box-shadow 0.3s ease;
+    box-shadow 0.35s var(--ease-out);
 }
 
 .navbar-cta:hover {
@@ -212,8 +212,8 @@
   background: rgba(var(--color-dark-rgb), 0.04);
   cursor: pointer;
   transition:
-    background-color 0.25s ease,
-    transform 0.25s ease;
+    background-color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
 }
 
 .navbar-toggle:hover {
@@ -232,8 +232,8 @@
   border-radius: 999px;
   background: var(--color-dark);
   transition:
-    transform 0.25s ease,
-    opacity 0.25s ease;
+    transform 0.4s var(--ease-out),
+    opacity 0.3s var(--ease-out);
 }
 
 .navbar-toggle[aria-expanded="true"] span:nth-child(1) {
@@ -434,7 +434,7 @@
 .footer-nav a {
   position: relative;
   transition:
-    color 0.25s ease,
+    color 0.35s var(--ease-out),
     transform 0.25s var(--ease-out);
 }
 
@@ -450,7 +450,7 @@
   opacity: 0;
   transform: translateY(-50%) scale(0.4);
   transition:
-    opacity 0.25s ease,
+    opacity 0.35s var(--ease-out),
     transform 0.25s var(--ease-out);
 }
 
@@ -475,8 +475,8 @@
   font-size: 1.15rem;
   font-weight: 600;
   transition:
-    color 0.25s ease,
-    border-color 0.25s ease;
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
 }
 
 .footer-mail img {
@@ -501,6 +501,17 @@
   font-size: 0.88rem;
 }
 
+.footer-quote {
+  margin-top: 0.75rem;
+  color: var(--color-accent);
+  font-weight: 600;
+  transition: color 0.35s var(--ease-out);
+}
+
+.footer-quote:hover {
+  color: var(--color-white);
+}
+
 .footer-social {
   display: flex;
   gap: 0.7rem;
@@ -517,9 +528,9 @@
   background: rgba(255, 255, 255, 0.05);
   transition:
     transform 0.3s var(--ease-out),
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    background 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
 }
 
 .footer-social a:hover {
@@ -550,11 +561,45 @@
   margin: 0;
 }
 
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.5rem;
+}
+
+.footer-legal-link {
+  position: relative;
+  transition: color 0.35s var(--ease-out);
+}
+
+/* Subrayado que crece desde la izquierda al pasar el ratón */
+.footer-legal-link::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.footer-legal-link:hover {
+  color: var(--color-white);
+}
+
+.footer-legal-link:hover::after {
+  transform: scaleX(1);
+}
+
 .footer-top-link {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  transition: color 0.25s ease;
+  transition: color 0.35s var(--ease-out);
 }
 
 .footer-top-icon {
@@ -567,8 +612,8 @@
   color: var(--color-white);
   font-size: 1rem;
   transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
+    background 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
     transform 0.3s var(--ease-out);
 }
 
@@ -599,7 +644,7 @@
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 991px) {
   .navbar,
   .navbar.is-scrolled {
     top: 0;
@@ -640,9 +685,9 @@
     pointer-events: none;
     transform: translateX(-50%) translateY(-12px);
     transition:
-      opacity 0.35s ease,
-      transform 0.35s ease,
-      visibility 0.35s ease;
+      opacity 0.4s var(--ease-out),
+      transform 0.45s var(--ease-out),
+      visibility 0.4s var(--ease-out);
   }
 
   .navbar-menu.active {
@@ -673,9 +718,9 @@
     font-size: 1rem;
     font-weight: 500;
     transition:
-      background-color 0.25s ease,
-      transform 0.25s ease,
-      color 0.25s ease;
+      background-color 0.35s var(--ease-out),
+      transform 0.35s var(--ease-out),
+      color 0.35s var(--ease-out);
   }
 
   .navbar-link.active {
@@ -701,6 +746,33 @@
   .navbar-progress {
     right: 0;
     left: 0;
+  }
+
+  .navbar-menu .navbar-link,
+  .navbar-menu .navbar-cta {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  .navbar-menu.active .navbar-link,
+  .navbar-menu.active .navbar-cta {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.4s var(--ease-out),
+      transform 0.45s var(--ease-out),
+      background-color 0.35s var(--ease-out),
+      color 0.35s var(--ease-out);
+  }
+
+  .navbar-menu.active .navbar-link:nth-child(3) { transition-delay: 0.04s; }
+  .navbar-menu.active .navbar-link:nth-child(4) { transition-delay: 0.08s; }
+  .navbar-menu.active .navbar-link:nth-child(5) { transition-delay: 0.12s; }
+  .navbar-menu.active .navbar-cta { transition-delay: 0.16s; }
+
+  .navbar-menu.active .navbar-link:hover,
+  .navbar-menu.active .navbar-link:focus-visible {
+    transition-delay: 0s;
   }
 
   body.menu-open {

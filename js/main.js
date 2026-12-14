@@ -16,8 +16,17 @@
 
   /* ---------- Reveal ---------- */
 
+  // Al terminar de aparecer se marca con .is-revealed: así el hover ya no
+  // arrastra el retraso escalonado de la aparición.
+  const REVEAL_DURATION = 1000;
+
   function showElement(element) {
     element.classList.add("is-visible");
+
+    window.setTimeout(() => {
+      element.classList.add("is-revealed");
+      element.querySelectorAll(".feature-item").forEach((item) => item.classList.add("is-revealed"));
+    }, REVEAL_DURATION);
   }
 
   /* ---------- Contadores ---------- */
@@ -129,6 +138,54 @@
     counters.forEach(animateCounter);
     lottieElements.forEach(playLottie);
   }
+
+  /* ---------- Preguntas frecuentes: apertura y cierre suaves ---------- */
+
+  const ACCORDION_OPTIONS = { duration: 450, easing: "cubic-bezier(0.22, 1, 0.36, 1)" };
+
+  document.querySelectorAll("details.faq-item").forEach((details) => {
+    const summary = details.querySelector("summary");
+    let animation = null;
+
+    if (!summary || prefersReducedMotion || !details.animate) {
+      return;
+    }
+
+    function finish(open) {
+      details.open = open;
+      details.classList.remove("is-closing");
+      details.style.overflow = "";
+      animation = null;
+    }
+
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      if (animation) {
+        return;
+      }
+
+      const startHeight = details.offsetHeight;
+      const borders = details.offsetHeight - details.clientHeight;
+      details.style.overflow = "hidden";
+
+      if (details.open) {
+        details.classList.add("is-closing");
+        animation = details.animate(
+          { height: [`${startHeight}px`, `${summary.offsetHeight + borders}px`] },
+          ACCORDION_OPTIONS,
+        );
+        animation.onfinish = () => finish(false);
+      } else {
+        details.open = true;
+        animation = details.animate(
+          { height: [`${startHeight}px`, `${details.offsetHeight}px`] },
+          ACCORDION_OPTIONS,
+        );
+        animation.onfinish = () => finish(true);
+      }
+    });
+  });
 
   /* ---------- Año del footer ---------- */
 
